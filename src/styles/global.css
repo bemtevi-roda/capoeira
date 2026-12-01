@@ -111,6 +111,35 @@ p {
   text-shadow: 3px 3px 0 var(--yellow);
 }
 
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: 16px;
+}
+
+.section-heading > .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.list-view-label {
+  color: var(--ink-soft);
+  font-size: 0.55em;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+.section-heading > .btn {
+  flex: none;
+}
+
 /* ---- buttons & chips ---- */
 
 .btn,
@@ -135,6 +164,18 @@ p {
 .btn {
   padding: 8px 18px;
   background: var(--yellow);
+}
+
+.btn.view-toggle {
+  padding: 5px 11px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 768px) {
+  .btn.view-toggle {
+    padding: 3px 7px;
+    font-size: 0.65rem;
+  }
 }
 
 .btn svg {

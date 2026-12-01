@@ -181,7 +181,14 @@ if (socialSource) {
           <span />
         )
       }
-      <a class="chip all" href={`${localePath(locale)}#songs`}>{t.allSongs}</a>
+      <a
+        class="chip all"
+        href={`${localePath(locale)}#songs`}
+        data-songs-return
+        data-list-href={`${localePath(locale, 'plain_list_view/')}#songs`}
+      >
+        {t.allSongs}
+      </a>
       {
         next ? (
           <a class="chip" href={songUrl(next, locale)} rel="next">

@@ -1,0 +1,311 @@
+---
+import { LANGUAGES, UI, type Locale } from '../data/i18n';
+import { TAG_IDS, TAGS } from '../data/tags';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].home;
+const dir = LANGUAGES[locale].dir;
+---
+
+<div class="finder" dir={dir}>
+  <form class="search" role="search" data-search onsubmit="return false">
+    <label for="q" class="sr-only">{t.searchLabel}</label>
+    <input id="q" name="q" type="search" placeholder={t.searchPlaceholder} autocomplete="off" />
+    <div class="filters">
+      <div class="chip-list" role="group" aria-label={t.filterByTag}>
+        {
+          TAG_IDS.map((tag) => (
+            <button
+              type="button"
+              class="chip tooltip-host"
+              aria-pressed="false"
+              aria-describedby={`tooltip-tag-${tag}`}
+              data-tag={tag}
+              data-count-label={t.filterResultLabels[tag]}
+              style={`--chip:var(--${TAGS[tag].color})`}
+              lang="pt-BR"
+            >
+              {TAGS[tag].label}
+              <span
+                class="filter-tooltip"
+                id={`tooltip-tag-${tag}`}
+                role="tooltip"
+                lang={LANGUAGES[locale].lang}
+                dir={dir}
+              >
+                {t.filterTagHints[tag]}
+              </span>
+            </button>
+          ))
+        }
+        <button
+          type="button"
+          class="chip tooltip-host upcoming-chip"
+          aria-disabled="true"
+          aria-describedby="tooltip-maculele"
+          style="--chip:var(--line)"
+          lang="pt-BR"
+        >
+          {t.upcomingMaculele}
+          <span
+            class="filter-tooltip"
+            id="tooltip-maculele"
+            role="tooltip"
+            lang={LANGUAGES[locale].lang}
+            dir={dir}
+          >
+            {t.upcomingMaculeleHint}
+          </span>
+        </button>
+        <button
+          type="button"
+          class="chip newest-chip tooltip-host"
+          aria-pressed="false"
+          aria-describedby="tooltip-newest"
+          data-newest
+          data-count-label={t.sortResultLabel}
+          dir={dir}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <span>{t.whatsNew}</span>
+          <span class="filter-tooltip" id="tooltip-newest" role="tooltip" lang={LANGUAGES[locale].lang}>
+            {t.sortByCreationTime}
+          </span>
+        </button>
+        <button
+          type="button"
+          class="chip liked-chip tooltip-host"
+          aria-pressed="false"
+          aria-describedby="tooltip-liked"
+          data-liked-filter
+          data-count-label={t.likedResultLabel}
+          dir={dir}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"></path>
+          </svg>
+          <span>{t.liked}</span>
+          <span class="filter-tooltip" id="tooltip-liked" role="tooltip" lang={LANGUAGES[locale].lang}>
+            {t.likedHint}
+          </span>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <p
+    class="count"
+    aria-live="polite"
+    data-count
+    data-one={t.countOne}
+    data-many={t.countMany}
+    data-sort-label={t.defaultSortLabel}
+  ></p>
+</div>
+
+<style>
+  .finder {
+    margin-bottom: 20px;
+    padding: clamp(14px, 3vw, 22px);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .search {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .newest-chip::before,
+  .liked-chip::before {
+    display: none;
+  }
+
+  .liked-chip svg {
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+
+  .liked-chip[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--heart) 22%, var(--paper));
+  }
+
+  .liked-chip[aria-pressed='true'] svg {
+    fill: var(--heart);
+  }
+
+  .newest-chip svg {
+    width: 1em;
+    height: 1em;
+    flex: none;
+  }
+
+  .upcoming-chip {
+    color: var(--ink-soft);
+    background: var(--line);
+    cursor: help;
+  }
+
+  .tooltip-host {
+    position: relative;
+  }
+
+  .filter-tooltip {
+    position: absolute;
+    z-index: 10;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 32px));
+    padding: 7px 10px;
+    color: var(--paper);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: start;
+    white-space: normal;
+    background: var(--ink);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-3px);
+    transition:
+      opacity 0.12s ease,
+      transform 0.12s ease;
+  }
+
+  .tooltip-host:hover .filter-tooltip,
+  .tooltip-host:focus-visible .filter-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .newest-chip.tooltip-visible .filter-tooltip {
+    transform: translateY(-50%);
+  }
+
+  .tooltip-host.tooltip-dismissed .filter-tooltip {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  .search input {
+    width: 100%;
+    max-width: 640px;
+    padding: 14px 52px;
+    font: inherit;
+    font-size: 1.15rem;
+    color: var(--ink);
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1a10' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m20 20-4.5-4.5'/%3E%3C/svg%3E")
+        no-repeat left 18px center / 22px,
+      var(--paper);
+    border: var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .finder[dir='rtl'] .search input {
+    background-position: right 18px center, 0 0;
+  }
+
+  .search input::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.8;
+  }
+
+  .count {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    text-align: start;
+  }
+
+  @media (max-width: 560px) {
+    .filters {
+      display: block;
+    }
+
+    .filters .chip-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .filters .chip-list > .chip {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .filters .chip-list > .chip:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .newest-chip .filter-tooltip {
+      inset-block-start: calc(100% + 8px);
+      inset-inline-start: auto;
+      inset-inline-end: auto;
+      left: 50%;
+      right: auto;
+      transform: translate(-50%, -3px);
+    }
+
+    .upcoming-chip .filter-tooltip {
+      inset-block-start: 50%;
+      left: calc(100% + 8px);
+      right: auto;
+    }
+
+    .finder[dir='rtl'] .upcoming-chip .filter-tooltip {
+      left: auto;
+      right: calc(100% + 8px);
+    }
+
+    .upcoming-chip.tooltip-visible {
+      z-index: 11;
+    }
+
+    .tooltip-host.tooltip-visible .filter-tooltip {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .newest-chip.tooltip-visible .filter-tooltip {
+      transform: translate(-50%, 0);
+    }
+
+    .liked-chip.tooltip-visible .filter-tooltip {
+      transform: translateY(0);
+    }
+  }
+</style>

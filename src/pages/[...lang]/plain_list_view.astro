@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SongFinder from '../../components/SongFinder.astro';
+import { LANGUAGES, localeParams, localePath, UI, type Locale } from '../../data/i18n';
+import { TAGS } from '../../data/tags';
+import { sortSongs, songUrl, translationOf } from '../../lib/songs';
+import { fold } from '../../lib/text';
+import BerimbauArt from '../../components/BerimbauArt.astro';
+
+export function getStaticPaths() {
+  return localeParams().map(({ params, locale }) => ({ params, props: { locale } }));
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].home;
+const dir = LANGUAGES[locale].dir;
+const songs = sortSongs((await getCollection('songs')).filter((song) => !song.data.hidden));
+---
+
+<Base
+  locale={locale}
+  path="plain_list_view/"
+  section="songs"
+  title={`${t.listTitle} (${t.listViewLabel})`}
+>
+  <section id="songs" class="songs" aria-labelledby="songs-title">
+    <div class="section-heading" dir={dir}>
+      <h1 id="songs-title" class="section-title" dir={dir}>
+        {t.listTitle}{' '}<span class="list-view-label">{t.listViewLabel}</span>
+      </h1>
+      <a class="btn view-toggle" href={localePath(locale)} dir={dir}>{t.cardView}</a>
+    </div>
+    <SongFinder locale={locale} />
+
+    <ul class="song-list" data-songs dir={dir} aria-labelledby="songs-title">
+      {
+        songs.map((song) => (
+          <li
+            data-titles={fold(song.data.titles.join(' '))}
+            data-text={fold(`${song.data.lyrics} ${translationOf(song, locale) ?? ''}`)}
+            data-tags={song.data.tags.join(' ')}
+            data-creation-time={song.data['creation-time']}
+            data-slug={song.id}
+          >
+            <a class="song-row" href={songUrl(song, locale)}>
+              <span class="row-title" lang="pt-BR" dir="ltr">{song.data.titles[0]}</span>
+              <span class="row-tags" aria-label={UI[locale].song.tags}>
+                {
+                  song.data.tags.map((tag) => (
+                    <span class="mini-chip" style={`--chip:var(--${TAGS[tag].color})`} lang="pt-BR">
+                      {TAGS[tag].label}
+                    </span>
+                  ))
+                }
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="empty card" dir={dir} data-empty hidden>
+      <div class="empty-art"><BerimbauArt broken /></div>
+      <p data-empty-search>{t.noResults}</p>
+      <p data-empty-liked hidden>{t.noLiked}</p>
+      <p data-empty-liked-note hidden>{t.likedLocalNote}</p>
+      <p data-empty-liked-matches hidden>{t.noLikedMatches}</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initSearch } from '../../scripts/search';
+  initSearch();
+</script>
+
+<style>
+  .songs {
+    scroll-margin-top: 16px;
+  }
+
+  .song-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .song-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 56px;
+    padding: 10px 16px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition:
+      translate 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+
+  .song-row:hover {
+    translate: -1px -2px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .song-row:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .row-title {
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .row-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-inline-start: auto;
+  }
+
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  .empty p {
+    margin: 0;
+  }
+
+  .empty [data-empty-liked] {
+    font-weight: 600;
+  }
+
+  .empty-art {
+    width: 150px;
+    border: var(--border);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .empty-art :global(.berimbau-art) {
+    aspect-ratio: 1;
+  }
+
+  @media (max-width: 560px) {
+    .song-row {
+      min-height: 52px;
+      gap: 10px;
+      padding: 9px 12px;
+    }
+
+    .row-tags {
+      gap: 4px;
+    }
+  }
+</style>

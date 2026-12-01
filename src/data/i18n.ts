@@ -31,6 +31,10 @@ const he = {
   language: 'שפה',
   home: {
     title: 'שירים',
+    listWithoutPhotos: 'תצוגת רשימה',
+    listTitle: 'שירים',
+    listViewLabel: 'תצוגת רשימה',
+    cardView: 'תצוגת כרטיסים',
     searchLabel: 'חיפוש שירים',
     searchPlaceholder: 'חיפוש',
     filterByTag: 'סינון ומיון שירים',
@@ -175,6 +179,10 @@ const en: typeof he = {
   language: 'Language',
   home: {
     title: 'Songs',
+    listWithoutPhotos: 'List view',
+    listTitle: 'Songs',
+    listViewLabel: 'list view',
+    cardView: 'Card view',
     searchLabel: 'Search songs',
     searchPlaceholder: 'Search',
     filterByTag: 'Filter and sort songs',
@@ -318,6 +326,10 @@ const pt: typeof he = {
   language: 'Idioma',
   home: {
     title: 'Cantigas',
+    listWithoutPhotos: 'Lista',
+    listTitle: 'Cantigas',
+    listViewLabel: 'em lista',
+    cardView: 'Cartões',
     searchLabel: 'Buscar cantigas',
     searchPlaceholder: 'Buscar',
     filterByTag: 'Filtrar e ordenar cantigas',
