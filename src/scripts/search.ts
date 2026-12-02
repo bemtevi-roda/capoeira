@@ -27,6 +27,7 @@ export function initSearch() {
   const emptyLiked = document.querySelector<HTMLElement>('[data-empty-liked]');
   const emptyLikedNote = document.querySelector<HTMLElement>('[data-empty-liked-note]');
   const emptyLikedMatches = document.querySelector<HTMLElement>('[data-empty-liked-matches]');
+  const clearFilters = document.querySelector<HTMLButtonElement>('[data-clear-filters]');
   let newest = false;
   let likedOnly = false;
   const TOOLTIP_DURATION_MS = 2000;
@@ -151,6 +152,16 @@ export function initSearch() {
   likedButton.addEventListener('click', () => {
     likedOnly = !likedOnly;
     likedButton.setAttribute('aria-pressed', String(likedOnly));
+    apply();
+    syncUrl();
+  });
+  clearFilters?.addEventListener('click', () => {
+    input.value = '';
+    newest = false;
+    likedOnly = false;
+    newestButton.setAttribute('aria-pressed', 'false');
+    likedButton.setAttribute('aria-pressed', 'false');
+    for (const chip of chips) chip.setAttribute('aria-pressed', 'false');
     apply();
     syncUrl();
   });

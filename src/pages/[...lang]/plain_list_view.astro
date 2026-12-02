@@ -70,6 +70,7 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
       <p data-empty-liked hidden>{t.noLiked}</p>
       <p data-empty-liked-note hidden>{t.likedLocalNote}</p>
       <p data-empty-liked-matches hidden>{t.noLikedMatches}</p>
+      <button type="button" class="btn clear-filters" data-clear-filters>{t.clearFilters}</button>
     </div>
   </section>
 </Base>
