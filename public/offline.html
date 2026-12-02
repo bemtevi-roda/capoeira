@@ -20,16 +20,133 @@
         display: grid;
         min-height: 100vh;
         place-items: center;
-        background: #fff6e3;
+        margin: 0;
+        padding: 24px;
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            rgba(255, 246, 227, 0.5) 0 12px,
+            transparent 12px 24px
+          ),
+          #f0b84b;
+        color: #2a1a10;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
 
-      img {
-        width: min(52vw, 220px);
-        height: auto;
+      main {
+        display: grid;
+        justify-items: center;
+        width: min(520px, 100%);
+        padding: clamp(28px, 6vw, 48px);
+        border: 3px solid #2a1a10;
+        border-radius: 24px;
+        background: #fff6e3;
+        text-align: center;
+        box-shadow: 8px 8px 0 #2a1a10;
+      }
+
+      .art {
+        display: grid;
+        place-items: center;
+        width: min(190px, 45vw);
+        aspect-ratio: 1;
+        margin-bottom: 18px;
+        border: 3px solid #2a1a10;
+        border-radius: 50%;
+        background: #87ceeb;
+        overflow: hidden;
+      }
+
+      .art svg {
+        width: 72%;
+        height: 72%;
+        transform: rotate(-18deg);
+      }
+
+      .language {
+        max-width: 410px;
+      }
+
+      .language + .language {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(42, 26, 16, 0.18);
+      }
+
+      h1,
+      h2 {
+        margin: 0 0 8px;
+        font-size: clamp(23px, 6vw, 32px);
+        line-height: 1.15;
+      }
+
+      p {
+        margin: 0;
+        line-height: 1.55;
+      }
+
+      .hebrew {
+        direction: rtl;
+      }
+
+      button {
+        margin-top: 24px;
+        min-height: 44px;
+        padding: 10px 20px;
+        border: 2px solid #2a1a10;
+        border-radius: 999px;
+        background: #ff6b57;
+        color: #2a1a10;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 #2a1a10;
+      }
+
+      button:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 #2a1a10;
+      }
+
+      @media (max-width: 420px) {
+        body {
+          padding: 14px;
+        }
+
+        main {
+          padding: 24px 18px;
+          border-radius: 18px;
+        }
       }
     </style>
   </head>
   <body>
-    <img src="logo-blue-bg.svg" alt="לוגו הבירמבאו" width="220" height="220" />
+    <main>
+      <div class="art" role="img" aria-label="בירמבאו שבור / Broken berimbau">
+        <svg viewBox="0 0 80 120" aria-hidden="true">
+          <path d="M52 6Q24 60 52 114" fill="none" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M52 6V114" stroke="#2a1a10" stroke-width="1.6"></path>
+          <path d="M41 84H52" stroke="#2a1a10" stroke-width="2.4"></path>
+          <path d="M27 99.86L31 72.14 21.3 72.4Z" fill="#5a2e0e"></path>
+          <path d="M31 72.14A14 14 0 0 1 27 99.86L28 95 31 91 27 86 32 81 28 77Z" fill="#ff6b57" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"></path>
+          <g transform="rotate(-20 27 99.86)">
+            <path d="M31 72.14A14 14 0 0 0 27 99.86L28 95 31 91 27 86 32 81 28 77Z" fill="#ff6b57" stroke="#2a1a10" stroke-width="3" stroke-linejoin="round"></path>
+            <path d="M21 80a9 9 0 0 1 6-4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"></path>
+          </g>
+        </svg>
+      </div>
+
+      <section class="language hebrew" lang="he">
+        <h1>אין חיבור לאינטרנט</h1>
+        <p>בדקו את החיבור לאינטרנט או ל-Wi-Fi ונסו שוב.</p>
+      </section>
+
+      <section class="language" lang="en">
+        <h2>No internet connection</h2>
+        <p>Check your internet or Wi-Fi connection, then try again.</p>
+      </section>
+
+      <button type="button" onclick="location.reload()">נסו שוב / Try again</button>
+    </main>
   </body>
 </html>

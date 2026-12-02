@@ -1,4 +1,4 @@
-const CACHE_NAME = 'capoeira-offline-v1';
+const CACHE_NAME = 'capoeira-offline-v2';
 const CACHE_PREFIX = 'capoeira-offline-';
 const OFFLINE_URL = new URL('offline.html', self.registration.scope).href;
 const LOGO_URL = new URL('logo-blue-bg.svg', self.registration.scope).href;
@@ -35,16 +35,17 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         try {
-          return await fetch(request);
+          const response = await fetch(request);
+          if (response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(request, response.clone());
+          }
+          return response;
         } catch {
-          const offlinePage = await caches.match(OFFLINE_URL);
+          const cachedPage = await caches.match(request);
+          const offlinePage = cachedPage ?? (await caches.match(OFFLINE_URL));
           if (offlinePage) {
-            const html = (await offlinePage.text()).replace('src="logo-blue-bg.svg"', `src="${LOGO_URL}"`);
-            return new Response(html, {
-              status: offlinePage.status,
-              statusText: offlinePage.statusText,
-              headers: { 'Content-Type': 'text/html; charset=utf-8' },
-            });
+            return offlinePage;
           }
 
           console.error('Offline fallback page is not cached.');
