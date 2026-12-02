@@ -128,6 +128,13 @@ const tabs = [
     <script>
       import '../scripts/language-preference';
       import '../scripts/song-view-preference';
+
+      const base = document.body.dataset.base;
+      if ('serviceWorker' in navigator && base) {
+        navigator.serviceWorker.register(`${base}service-worker.js`, { scope: base }).catch((error) => {
+          console.error('Service worker registration failed:', error);
+        });
+      }
     </script>
   </body>
 </html>

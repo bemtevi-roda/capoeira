@@ -8,7 +8,8 @@ Cada cantiga inclui:
 - tradução
 - link para uma apresentação no YouTube
 - página com a letra pronta para impressão
-- estilo: Benguela ou São Bento
+- estilo de capoeira: Benguela ou São Bento
+- você pode marcar cantigas como favoritas
 
 **Bom saber:** é mais fácil explorar o cancioneiro no computador, mas você também pode [instalá-lo no celular como um aplicativo](../install-app/). Esta é uma versão inicial; continuaremos adicionando cantigas e melhorando o site.
 

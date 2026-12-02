@@ -8,7 +8,8 @@ Each song includes:
 - translation
 - a link to a YouTube performance
 - a print-friendly lyrics page
-- its style: Benguela or São Bento
+- its capoeira style: Benguela or São Bento
+- you can mark songs as favorites
 
 **Good to know:** The songbook is easiest to browse on a computer, and you can also [install it on your phone as an app](../install-app/). This is an early version, and we’ll keep adding songs and making improvements.
 

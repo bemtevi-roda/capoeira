@@ -21,6 +21,23 @@ const { locale } = Astro.props;
 const t = UI[locale].about;
 const site = SITE_TEXT[locale];
 const dir = LANGUAGES[locale].dir;
+const lastUpdated = new Date();
+const dateParts = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'numeric',
+  year: 'numeric',
+  timeZone: 'Asia/Jerusalem',
+}).formatToParts(lastUpdated);
+const formattedDate = dateParts
+  .filter(({ type }) => type === 'day' || type === 'month' || type === 'year')
+  .map(({ value }) => value)
+  .join('.');
+const formattedTime = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: 'Asia/Jerusalem',
+}).format(lastUpdated);
 const Welcome = locale === 'he' ? WelcomeHe : locale === 'en' ? WelcomeEn : WelcomePt;
 const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 ---
@@ -78,10 +95,20 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
     <section class="card admin-card" aria-labelledby="admin-title">
       <h2 id="admin-title">{t.adminTitle}</h2>
-      <div class="admin-row">
+      <div class:list={['admin-row', { 'admin-row-pt': locale === 'pt' }]}>
         <p>{t.adminDescription}</p>
-        <a class="btn admin-link" href={`${import.meta.env.BASE_URL}new-song/`}>{t.adminTitle}</a>
+        <a class="btn admin-link" href={`${import.meta.env.BASE_URL}new-song/`}>{t.adminAction}</a>
       </div>
+      <p>
+        {t.lastUpdated}: <time datetime={lastUpdated.toISOString()} dir="ltr">
+          {formattedDate}
+          <svg class="last-updated-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M5 1.5v3M11 1.5v3M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          {formattedTime}
+        </time>
+      </p>
     </section>
 
     <div class="about-actions">
@@ -243,8 +270,21 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     width: 100%;
   }
 
+  @media (max-width: 640px) {
+    .admin-row-pt {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
   .admin-card p {
     margin: 0;
+  }
+
+  .last-updated-icon {
+    display: inline-block;
+    margin-inline: 0.35em;
+    vertical-align: -0.15em;
   }
 
   .admin-link {
