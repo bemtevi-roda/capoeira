@@ -1,20 +1,29 @@
 ---
 import type { Locale } from '../data/i18n';
 import { SITE_TEXT, siteAddress } from '../data/site';
+import { TAGS, type TagId } from '../data/tags';
 import type { Stanza } from '../lib/lyrics';
 
 interface Props {
   titles: string[];
+  tags: TagId[];
   stanzas: Stanza[];
   /** Language of the footer credit. */
   locale: Locale;
 }
 
-const { titles, stanzas, locale } = Astro.props;
+const { titles, tags, stanzas, locale } = Astro.props;
 ---
 
 <!-- Hidden on screen; the only thing that prints. Sized to one A4 page by src/scripts/print.ts; the footer sits at the bottom. -->
 <section class="print-sheet" lang="pt-BR" dir="ltr" data-print-sheet>
+  {tags.length > 0 && (
+    <div class="print-tags">
+      {tags.map((tag) => (
+        <span class="print-tag" style={`--chip:var(--${TAGS[tag].color})`}>{TAGS[tag].label}</span>
+      ))}
+    </div>
+  )}
   <h1 class="print-title">{titles[0]}</h1>
   {titles.length > 1 && <p class="print-aka">{titles.slice(1).join(' · ')}</p>}
   <div class="print-lyrics">

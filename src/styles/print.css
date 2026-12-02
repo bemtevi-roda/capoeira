@@ -2,7 +2,7 @@
 
 @page {
   size: A4;
-  margin: 12mm;
+  margin: 8mm;
 }
 
 .print-sheet {
@@ -37,6 +37,25 @@
   font-weight: 650;
   font-size: max(min(1.6em, 34pt), 16pt); /* big text shouldn't make a giant title */
   line-height: 1.1;
+}
+
+.print-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2mm;
+  margin-bottom: 1mm;
+}
+
+.print-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.04em 0.65em;
+  font-size: 0.78em;
+  font-weight: 600;
+  background: var(--chip);
+  border: 1pt solid #000;
+  border-radius: 999px;
 }
 
 .print-aka {
@@ -114,7 +133,7 @@
     display: flex;
     flex-direction: column;
     width: auto;
-    height: 270mm; /* the printable height is 273mm; never spill onto a second page */
+    height: 278mm; /* the printable height is 281mm; never spill onto a second page */
     overflow: hidden;
   }
 
