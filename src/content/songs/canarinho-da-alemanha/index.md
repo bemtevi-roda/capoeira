@@ -9,7 +9,17 @@ imageTall: ./tall.jpg
 youtube: hUjd4rBXxcE
 lyrics: |
   > Canarinho da alemanhá
-  > Quem matou meu curio
+  > Quem matou meu curio x2
+
+  Canarinho da alemanhá 
+  Quem matou meu curio
+  Eu jogo capoeira
+  O meu mestre é o melhor
+
+  Canarinho da alemanhá
+  Quem matou meu curio
+  O segredo da lua
+  Quem sabe é o clarão do sól
 
   Canarinho da alemanhá
   Quem matou meu curio
@@ -18,26 +28,11 @@ lyrics: |
 
   Canarinho da alemanhá
   Quem matou meu curio
-  Eu jogo capoeira
-  Mas meu mestre e melhor
-
-  Canarinho da alemanhá
-  Quem matou meu curio
   Quem tem fé em deus
   Nunca cai em bozo
-
-  Canarinho da alemanhá
-  Quem matou meu curio
-  O segredo da lua
-  Quem sabe e o clarão do sól
 hebrew: |
   כנרית גרמנית
   מי הרג את ציפור הקוריאו שלי?
-
-  כנרית גרמנית
-  מי הרג את הקוריאו שלי?
-  אני משחק קפואירה
-  בבאהיה ובמסייו
 
   כנרית גרמנית
   מי הרג את הקוריאו שלי?
@@ -46,21 +41,21 @@ hebrew: |
 
   כנרית גרמנית
   מי הרג את ה*קוריאו* שלי?
-  מי שיש לו אמונה באלוהים
-  לעולם אינו נופל למלכודת
+  את סוד הירח
+  מגלה זוהר השמש
+
+  כנרית גרמנית
+  מי הרג את הקוריאו שלי?
+  אני משחק קפואירה
+  בבאהיה ובמסייו
 
   כנרית גרמנית
   מי הרג את ה*קוריאו* שלי?
-  את סוד הירח
-  מגלה זוהר השמש
+  מי שיש לו אמונה באלוהים
+  לעולם אינו נופל למלכודת
 english: |
-  > German canary
-  > Who killed my *curió* bird?
-
   German canary
-  Who killed my *curió*?
-  I play capoeira
-  In Bahia and Maceió
+  Who killed my *curió* bird?
 
   German canary
   Who killed my *curió*?
@@ -69,13 +64,18 @@ english: |
 
   German canary
   Who killed my *curió*?
-  Whoever has faith in God
-  Never falls into a trap
+  The secret of the moon
+  Is known by the radiance of the sun
 
   German canary
   Who killed my *curió*?
-  The secret of the moon
-  Is known by the radiance of the sun
+  I play capoeira
+  In Bahia and Maceió
+
+  German canary
+  Who killed my *curió*?
+  Whoever has faith in God
+  Never falls into a trap
 notesHebrew: |
   Curio - היא שם של ציפור שיר ברזילאית ידועה, שידועה בשירתה היפה
 notesEnglish: |

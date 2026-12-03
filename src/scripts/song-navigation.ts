@@ -112,6 +112,7 @@ export function initSongNavigation(): void {
   }
 
   function showEdgeTurn(direction: 'next' | 'previous'): void {
+    if (!article) return;
     article.removeAttribute('data-edge-turn');
     void article.offsetWidth;
     article.dataset.edgeTurn = direction;
