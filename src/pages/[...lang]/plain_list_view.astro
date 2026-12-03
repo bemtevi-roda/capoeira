@@ -47,7 +47,7 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
             data-creation-time={song.data['creation-time']}
             data-slug={song.id}
           >
-            <a class="song-row" href={songUrl(song, locale)}>
+            <a class="song-row" href={songUrl(song, locale)} dir="ltr">
               <span class="row-title" lang="pt-BR" dir="ltr">{song.data.titles[0]}</span>
               <span class="row-tags" aria-label={UI[locale].song.tags}>
                 {

@@ -67,7 +67,7 @@ if (socialSource) {
   description={`${titles[0]}: ${firstLine(lyrics)}…`}
   image={socialImage?.src}
 >
-  <article class="song" style={`--accent:${accent(index, tags)}`}>
+  <article class="song" data-song-slug={song.id} style={`--accent:${accent(index, tags)}`}>
     <header class="song-head">
       <div class="head-text">
         <h1 class="pt-text" lang="pt-BR">{titles[0]}</h1>
@@ -204,6 +204,11 @@ if (socialSource) {
 
   <PrintSheet slot="print" titles={titles} tags={tags} stanzas={stanzas} locale={locale} />
 </Base>
+
+<script>
+  import { initSongNavigation } from '../../../scripts/song-navigation';
+  initSongNavigation();
+</script>
 
 <style>
   .song-head {
@@ -372,7 +377,79 @@ if (socialSource) {
     background: var(--yellow);
   }
 
+  .song {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  :global(html:has(.song)) {
+    overscroll-behavior-x: none;
+  }
+
+  .song[data-turn='next'] {
+    --turn-offset: 52px;
+    --turn-angle: -7deg;
+    animation: song-page-turn 360ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  }
+
+  .song[data-turn='previous'] {
+    --turn-offset: -52px;
+    --turn-angle: 7deg;
+    animation: song-page-turn 360ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  }
+
+  .song[data-edge-turn='next'] {
+    --edge-offset: 26px;
+    --edge-angle: -3.5deg;
+    animation: song-edge-turn 420ms ease-out both;
+  }
+
+  .song[data-edge-turn='previous'] {
+    --edge-offset: -26px;
+    --edge-angle: 3.5deg;
+    animation: song-edge-turn 420ms ease-out both;
+  }
+
+  @keyframes song-page-turn {
+    from {
+      opacity: 0.35;
+      transform: perspective(1000px) translateX(var(--turn-offset)) rotateY(var(--turn-angle)) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes song-edge-turn {
+    0%,
+    100% {
+      transform: none;
+    }
+
+    35%,
+    55% {
+      transform: perspective(1000px) translateX(var(--edge-offset)) rotateY(var(--edge-angle)) scale(0.985);
+    }
+  }
+
   @media (max-width: 600px) {
+    .song[data-turn='next'] {
+      --turn-offset: 34px;
+    }
+
+    .song[data-turn='previous'] {
+      --turn-offset: -34px;
+    }
+
+    .song[data-edge-turn='next'] {
+      --edge-offset: 17px;
+    }
+
+    .song[data-edge-turn='previous'] {
+      --edge-offset: -17px;
+    }
+
     .song-nav {
       justify-content: center;
     }

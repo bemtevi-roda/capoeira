@@ -1,5 +1,6 @@
 import { fold } from '../lib/text';
 import { sortNewestFirst } from '../lib/song-order';
+import { SONG_NAVIGATION_KEY, type SongNavigationContext, type SongNavigationEntry } from '../lib/song-navigation';
 import { likedSongs, onLikesChange } from './likes';
 
 /**
@@ -30,6 +31,7 @@ export function initSearch() {
   const clearFilters = document.querySelector<HTMLButtonElement>('[data-clear-filters]');
   let newest = false;
   let likedOnly = false;
+  let visibleItems = items;
   const TOOLTIP_DURATION_MS = 2000;
 
   for (const host of tooltipHosts) {
@@ -69,6 +71,8 @@ export function initSearch() {
     const words = fold(input.value).split(' ').filter(Boolean);
     const tags = selectedTags();
     const liked = likedOnly ? likedSongs() : undefined;
+    const titleMatches: HTMLElement[] = [];
+    const textMatches: HTMLElement[] = [];
     let shown = 0;
 
     for (const [index, item] of (newest ? newestItems : items).entries()) {
@@ -83,8 +87,12 @@ export function initSearch() {
       item.hidden = !match;
       if (newest) item.style.order = String(index + (words.length && !inTitle ? items.length : 0));
       else item.style.order = words.length && !inTitle ? '1' : ''; // title matches first
-      if (match) shown++;
+      if (match) {
+        (words.length && !inTitle ? textMatches : titleMatches).push(item);
+        shown++;
+      }
     }
+    visibleItems = [...titleMatches, ...textMatches];
 
     if (count) {
       const description = [
@@ -130,6 +138,32 @@ export function initSearch() {
     for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.tag === tag));
     apply();
   }
+
+  list.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>('a.song-card, a.song-row');
+    if (!link || !list.contains(link)) return;
+
+    const songs: SongNavigationEntry[] = visibleItems.flatMap((item) => {
+      const title = item.querySelector<HTMLElement>('.song-card h3, .row-title')?.textContent?.trim();
+      const href = item.querySelector<HTMLAnchorElement>('a.song-card, a.song-row')?.getAttribute('href');
+      const slug = item.dataset.slug;
+      return title && href && slug ? [{ slug, title, href }] : [];
+    });
+
+    if (songs.length !== visibleItems.length) return;
+
+    const context: SongNavigationContext = {
+      locale: document.documentElement.dataset.locale ?? '',
+      songs,
+    };
+    try {
+      sessionStorage.setItem(SONG_NAVIGATION_KEY, JSON.stringify(context));
+    } catch (error) {
+      console.error('Could not save the song navigation list.', error);
+    }
+  });
 
   input.addEventListener('input', () => {
     apply();

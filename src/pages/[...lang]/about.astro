@@ -95,11 +95,12 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
     <section class="card admin-card" aria-labelledby="admin-title">
       <h2 id="admin-title">{t.adminTitle}</h2>
+      <p>{t.adminRecruitment}</p>
       <div class:list={['admin-row', { 'admin-row-pt': locale === 'pt' }]}>
         <p>{t.adminDescription}</p>
         <a class="btn admin-link" href={`${import.meta.env.BASE_URL}new-song/`}>{t.adminAction}</a>
       </div>
-      <p>
+      <p class="admin-last-updated">
         {t.lastUpdated}: <time datetime={lastUpdated.toISOString()} dir="ltr">
           {formattedDate}
           <svg class="last-updated-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -279,6 +280,10 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
   .admin-card p {
     margin: 0;
+  }
+
+  .admin-card .admin-last-updated {
+    margin-block-start: 10px;
   }
 
   .last-updated-icon {
