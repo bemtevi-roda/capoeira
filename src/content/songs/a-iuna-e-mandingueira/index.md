@@ -1,8 +1,10 @@
 ---
 creation-time: "2026-12-03T16:13:59.116Z"
 titles: ["A iuna e Mandingueira","Aqua de beber"]
+hidden: False
 tags: [benguela]
 image: ./cover.jpg
+imageTall: ./tall.jpg
 imageAlt: "Mestre Bimba, 1899 - 1974"
 imageAltEn: "Mestre Bimba, 1899 - 1974"
 youtube: s-Xu9vRtugM
