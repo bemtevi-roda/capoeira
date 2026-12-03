@@ -1,8 +1,10 @@
 ---
 creation-time: "2026-12-01T13:15:37.931Z"
 titles: ["Areia do mar","O que você tem Para me contar"]
+hidden: False
 tags: [benguela]
 image: ./cover.jpg
+imageTall: ./tall.jpg
 imageAlt: ""
 youtube: hUJTWGyTImo
 lyrics: |

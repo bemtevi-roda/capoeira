@@ -133,6 +133,10 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
     margin-inline-start: auto;
   }
 
+  .row-tags .mini-chip {
+    white-space: nowrap;
+  }
+
   .empty {
     display: grid;
     justify-items: center;
@@ -167,11 +171,13 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
   @media (max-width: 560px) {
     .song-row {
       min-height: 52px;
+      align-items: flex-start;
       gap: 10px;
       padding: 9px 12px;
     }
 
     .row-tags {
+      flex-shrink: 0;
       gap: 4px;
     }
   }
