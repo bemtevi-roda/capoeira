@@ -3,6 +3,7 @@ creation-time: "2026-12-04T08:52:19.793Z"
 titles: ["Vou dizer a meu senhor","que a manteiga derramou"]
 tags: [sao-bento]
 image: ./cover.jpg
+imageWide: ./wide.jpg
 imageAlt: "עבדים בקנה הסוכר"
 imageAltEn: "Slaves in the Sugarcane"
 youtube: jmcLXqerl9M
