@@ -18,14 +18,14 @@ const repoUrl = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}`;
       <div class="intro-with-art">
         <div class="intro-copy">
           <aside class="access-note" aria-labelledby="access-title">
-            <h2 id="access-title">Only Graduados can add songs</h2>
-            <p>To submit a song, you need a TOKEN with write access to this repository.</p>
-            <p>If you'd like to suggest a song, please contact the site administrator.</p>
+            <br><br>
+            <h2 id="access-title">Only Graduados can add songs (-: </h2>
+            <p>To edit an existing song or add a new one, you need a <strong>TOKEN</strong> - a personal access key.</p>
+            <p>If you don’t have a <strong>TOKEN</strong>, please contact the site administrator to request access.</p>
+            <p>In any case, you can always feel free to send a message through the Contact us tab.</p>
+            <br><br>
           </aside>
-          <p>
-            New songs are sent to GitHub as pull requests. To send one you need a GitHub account with write access to{' '}
-            <a href={repoUrl}>the repository</a>, and a personal access token. You only need to do this once per device.
-          </p>
+          
         </div>
         <Image src={atabaque} alt="Atabaque drum" width={214} class="intro-art" loading="eager" />
       </div>
@@ -36,7 +36,7 @@ const repoUrl = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}`;
         <h2 id="paste">Paste your GitHub token here</h2>
         <div class="row">
           <div class="field grow">
-            <label for="token">Token</label>
+            <label for="token">Token:</label>
             <input
               id="token"
               name="token"
