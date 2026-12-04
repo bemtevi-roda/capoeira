@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { alignmentIssues, firstLine, hasTranslation, parseLyrics } from './lyrics.ts';
+import { alignmentIssues, firstLine, hasTranslation, parseLyrics, parseTranslation } from './lyrics.ts';
 
 const PT = `Eu tava lá na Bahia
 > Eh Bahia
@@ -29,6 +29,19 @@ test('zips translation line for line, honouring ~ and ignoring markers', () => {
   assert.equal(stanzas[1][0].tr, 'ברימבאו, למה אתה קורא לי');
   assert.equal(stanzas[1][1].tr, undefined, '~ means untranslated');
   assert.equal(hasTranslation(stanzas), true);
+});
+
+test('parses bold words in translations without changing surrounding text', () => {
+  assert.deepEqual(parseTranslation('Use *bold words* and *more*.'), [
+    { text: 'Use ', bold: false },
+    { text: 'bold words', bold: true },
+    { text: ' and ', bold: false },
+    { text: 'more', bold: true },
+    { text: '.', bold: false },
+  ]);
+  assert.deepEqual(parseTranslation('unmatched *marker'), [
+    { text: 'unmatched *marker', bold: false },
+  ]);
 });
 
 test('reports misaligned translations', () => {

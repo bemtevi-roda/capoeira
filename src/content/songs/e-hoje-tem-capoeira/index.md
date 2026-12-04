@@ -1,9 +1,11 @@
 ---
 creation-time: "2026-12-03T23:21:31.628Z"
 titles: ["E hoje tem capoeira"]
+hidden: False
 tags: [sao-bento]
 image: ./cover.jpg
-imageAlt: ""
+imageTall: ./tall.jpg
+imageAlt: "Jumping on the grass"
 youtube: l0wZzKLi4UQ
 lyrics: |
   Olha pega a beriba e começa a tocar
@@ -36,7 +38,7 @@ hebrew: |
   למדתי כיצד לשחק
 
   *מייה-לואה*, *חאסטיירה*, *מחטלו* ו*פיזאו*
-  שחרר את ה*מנדינגה* (ארמומיות) כפי שהרגע דורש
+  שחרר את ה*מנדינגה* (ערמומיות) כפי שהרגע דורש
   ובתפילה המושרת, בקש הגנה
 
   והיום יש *קפואירה*
@@ -45,7 +47,7 @@ hebrew: |
   ובוא נשחק
 
   המורה שלי היה בימבה
-  *מנדינגיירו* (שחקן ארמומי) שממנו למדתי
+  *מנדינגיירו* (שחקן ערמומי) שממנו למדתי
   את אמנות המשחק הזה
 
   שיחקתי ב*ריביירה*

@@ -165,7 +165,8 @@ The translations live in the song's `index.md`, right under `lyrics:`: `hebrew:`
 2. Write one translated line for each Portuguese line, and leave an empty line wherever the lyrics have one.
 3. For a line that shouldn't be translated (sounds like "Digue, digue, dom"), write just `~`.
 4. `>` (coro) and `x2` markers are optional in the translation; they're taken from the lyrics.
-5. Run `npm run build`. If the lines don't match, it stops and tells you which stanza is off, for example:
+5. Surround a word or phrase with asterisks to show it in bold, like `*capoeira*`.
+6. Run `npm run build`. If the lines don't match, it stops and tells you which stanza is off, for example:
 
    ```
    english: stanza 3 ("Toque pra três berimbaus"): lyrics have 4 lines but translation has 3

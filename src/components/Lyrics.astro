@@ -1,6 +1,6 @@
 ---
 import { LANGUAGES, UI, type Locale } from '../data/i18n';
-import type { Stanza } from '../lib/lyrics';
+import { parseTranslation, type Stanza } from '../lib/lyrics';
 
 interface Props {
   stanzas: Stanza[];
@@ -30,7 +30,9 @@ const dir = LANGUAGES[locale].dir;
             )}
             {line.tr && (
               <span class="tr" id={`tr-${i}-${j}`} lang={LANGUAGES[locale].lang} dir={dir}>
-                {line.tr}
+                {parseTranslation(line.tr).map((part) =>
+                  part.bold ? <strong>{part.text}</strong> : part.text,
+                )}
               </span>
             )}
           </div>

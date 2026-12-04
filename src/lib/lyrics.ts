@@ -18,6 +18,20 @@ export interface Line {
 
 export type Stanza = Line[];
 
+export function parseTranslation(text: string): { text: string; bold: boolean }[] {
+  const parts: { text: string; bold: boolean }[] = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(/\*([^*]+)\*/g)) {
+    const start = match.index;
+    if (start > lastIndex) parts.push({ text: text.slice(lastIndex, start), bold: false });
+    parts.push({ text: match[1], bold: true });
+    lastIndex = start + match[0].length;
+  }
+  if (lastIndex < text.length) parts.push({ text: text.slice(lastIndex), bold: false });
+  if (parts.length === 0 && text) parts.push({ text, bold: false });
+  return parts;
+}
+
 interface RawLine {
   text: string;
   coro: boolean;
