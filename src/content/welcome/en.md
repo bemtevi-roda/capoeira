@@ -1,6 +1,6 @@
 **Dear friends,**
 
-Welcome to our capoeira songbook—a collection created so we can sing together and bring the energy of Abadá Capoeira into our training.
+Welcome to our capoeira songbook.⁠ These are the songs that carry our roda's energy, gathered here so we can sing them together and bring the spirit of Abadá Capoeira into our training.
 
 Each song includes:
 
