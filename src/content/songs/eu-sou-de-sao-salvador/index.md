@@ -1,7 +1,7 @@
 ---
 creation-time: "2026-11-12T16:54:45+02:00"
-titles: ["Eu sou de São Salvador"]
-tags: [benguela]
+titles: ["Eu sou de São Salvador", "Eu quero ver Capoeira"]
+tags: [sao-bento]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageTall: ./tall.jpg
