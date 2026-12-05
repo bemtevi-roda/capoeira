@@ -4,12 +4,13 @@ Welcome to our capoeira songbook—a collection created so we can sing together 
 
 Each song includes:
 
-- lyrics
-- translation
-- a link to a YouTube performance
-- a print-friendly lyrics page
-- its capoeira style: Benguela or São Bento
-- you can mark songs as favorites
+- Lyrics
+- Translation
+- A link to a YouTube performance
+- A print-friendly lyrics page
+- Rithem: Benguela or São Bento
+- A share button
+- You can mark songs as favorites
 
 **Good to know:** You can [install the songbook as an app on your phone](../install-app/).
 
