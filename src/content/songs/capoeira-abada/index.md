@@ -21,85 +21,103 @@ lyrics: |
 
   Vou jogando Capoeira
   Até o dia clarear
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   Se você é Capoeira
   Nunca pare de treinar
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   Cante um corrido
   Um coro bem respondido
   Uma energia imensa
   Que parado não vai dar
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   De Segunda a Sexta-feira
   Tem roda no Humaitá
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   Capoeira que é bamba
   Joga em qualquer lugar
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   Um jogo duro
   Uma armada e uma ponteira
   Meia-lua e uma rasteira
   Continue a jogar
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   Se você é Capoeira
   Nunca deixe de treinar
-  Capoeira Abadá
+  
+  > Capoeira Abadá
 
   Joga em cima
   Joga embaixo
   No que o berimbau mandar
+
+  > Capoeira Abadá
 hebrew: |
   אספר לכם מה מעניק לי שמחה
   בתוך מעגל קפואירה
-  כשאני מתחיל לשחק
+  כשאני מתחיל לנגן
   שלושה ברימבאואים –
   גונגה, מדיו וויולה –
   טבאקי ופנדיירו,
-  ושני חבר'ה מוכנים למשחק
+  ושני שחקנים שכבר מוכנים למשחק
 
-  > קפואירה אבאדה
+  קפואירה אבאדה
 
   אני ממשיך לשחק קפואירה
   עד עלות השחר
-  קפואירה אבאדה
+  
+  ~
 
-  אם אתה קפואריסטה
+  אם אתה קפואריסט
   לעולם אל תפסיק להתאמן
-  קפואירה אבאדה
+  
+  ~
 
   שיר "קורידו" (שיר קצבי ומהיר)
   עם פזמון שמהדהד בעוצמה
   אנרגיה אדירה
-  שאי אפשר למצוא בעמידה במקום
-  קפואירה אבאדה
+  שאי אפשר להשאר בעמידה במקום
+
+  ~
 
   מיום שני ועד יום שישי
   יש "רודה" (מעגל) בהומאיטה
-  קפואירה אבאדה
+
+  ~
 
   מאסטר אמיתי של קפואירה
   יכול לשחק בכל מקום שהוא
-  קפואירה אבאדה
+
+  ~
 
   קרב קשוח ועוצמתי –
   "ארמאדה" ו"פונטיירה",
-  "מייה-לואה" ו"ראסטיירה" –
+  "מייה-לואה" ו"חאסטיירה" –
   המשך לשחק
-  קפואירה אבאדה
 
-  אם אתה קפואריסטה
+  ~
+
+  אם אתה קפואריסט
   לעולם אל תפסיק את האימונים
-  קפואירה אבאדה
+  
+  ~
 
   שחק גבוה,
   שחק נמוך –
   כל מה שהברימבאו מורה לעשות
+
+  ~
 english: |
   Let me tell you what makes me happy
   In a capoeira roda
@@ -109,43 +127,52 @@ english: |
   Atabaque (drum) and pandeiro (tambourine)
   And two fellows to play
 
-  > Capoeira Abadá
+  Capoeira Abadá
 
   I keep playing capoeira
   Until the day breaks
-  Capoeira Abadá
+  
+  ~
 
   If you're a capoeirista
   Never stop training
-  Capoeira Abadá
+  
+  ~
 
   Sing a corrido (call-and-response song)
   A chorus answered strong
   An immense energy
   That won't let you stand still
-  Capoeira Abadá
+  
+  ~
 
   From Monday to Friday
   There's a roda in Humaitá
-  Capoeira Abadá
+  
+  ~
 
   A capoeirista who's a real ace
   Plays anywhere at all
-  Capoeira Abadá
+  
+  ~
 
   A hard game
   An armada and a ponteira
   A meia-lua and a rasteira
   Keep on playing
-  Capoeira Abadá
+  
+  ~
 
   If you're a capoeirista
   Never give up training
-  Capoeira Abadá
+  
+  ~
 
   Play high
   Play low
   Whatever the berimbau commands
+
+  ~
 notesHebrew: |
   A.B.A.D.A - Associação Brasileira de Apoio e Desenvolvimento da Arte
 notesEnglish: |
