@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import bemtevi from '../../assets/bemtevi.jpg';
 import Base from '../../layouts/Base.astro';
+import SongListEndCard from '../../components/SongListEndCard.astro';
 import SongFinder from '../../components/SongFinder.astro';
 import { LANGUAGES, localeParams, localePath, UI, type Locale } from '../../data/i18n';
 import { TAGS } from '../../data/tags';
@@ -72,12 +75,21 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
       <p data-empty-liked-matches hidden>{t.noLikedMatches}</p>
       <button type="button" class="btn clear-filters" data-clear-filters>{t.clearFilters}</button>
     </div>
+
+    <SongListEndCard locale={locale} />
   </section>
+
+  <a class="btn to-top" href="#songs-title" dir={dir} data-to-top>
+    <Image src={bemtevi} alt="" width={28} class="end-action-icon" loading="lazy" />
+    {t.backToTop}<span aria-hidden="true">↑</span>
+  </a>
 </Base>
 
 <script>
+  import { initBackToTop } from '../../scripts/back-to-top';
   import { initSearch } from '../../scripts/search';
   initSearch();
+  initBackToTop();
 </script>
 
 <style>
@@ -166,6 +178,48 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
 
   .empty-art :global(.berimbau-art) {
     aspect-ratio: 1;
+  }
+
+  .to-top {
+    position: fixed;
+    inset-block-end: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+    right: max(var(--gutter), calc(env(safe-area-inset-right) + 12px));
+    z-index: 30;
+    min-height: 48px;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 12px;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      box-shadow 0.12s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .to-top[data-visible='true'] {
+    opacity: var(--to-top-opacity, 1);
+    visibility: visible;
+    translate: 0 0;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      box-shadow 0.12s ease;
+  }
+
+  .to-top[data-visible='true']:hover {
+    translate: -1px -1px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .to-top[data-visible='true']:active {
+    translate: 3px 3px;
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  @media print {
+    .to-top {
+      display: none;
+    }
   }
 
   @media (max-width: 560px) {

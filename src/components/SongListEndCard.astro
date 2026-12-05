@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import bemtevi from '../assets/bemtevi.jpg';
+import benguelaSymbol from '../assets/benguela-symbol.png';
+import pandeiro from '../assets/pandeiro-no-bg.png';
+import saoBentoSymbol from '../assets/sao-bento-symbol.png';
+import { LANGUAGES, localePath, UI, type Locale } from '../data/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].home;
+---
+
+<aside class="end-card" dir={LANGUAGES[locale].dir} aria-labelledby="end-title">
+  <div class="end-copy">
+    <h2 id="end-title">{t.keepPlaying}</h2>
+    <div class="end-actions">
+      <a class="btn" href="#songs-title">
+        <Image src={bemtevi} alt="" width={28} class="end-action-icon" loading="lazy" />
+        {t.backToTop}<span aria-hidden="true">↑</span>
+      </a>
+      <a class="btn" href={localePath(locale, 'install-app/')}>
+        <img
+          class="end-action-icon app-action-icon"
+          src={`${import.meta.env.BASE_URL}icon-192.png`}
+          alt=""
+          width="28"
+          height="28"
+          loading="lazy"
+        />
+        {t.installApp}
+      </a>
+      <a
+        class="btn playlist-benguela"
+        href="https://youtube.com/playlist?list=PLTnNRbOcjNeU&si=rKtnjVwY4oqVqiLI"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="end-action-icon playlist-icon" aria-hidden="true">
+          <Image
+            src={benguelaSymbol}
+            alt=""
+            width={18}
+            class="playlist-symbol benguela-symbol"
+          />
+        </span>
+        {t.benguelaPlaylist}
+      </a>
+      <a
+        class="btn playlist-sao-bento"
+        href="https://youtube.com/playlist?list=PLCwiNDscAntM&si=rC7vSYSzq-_jhZv1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="end-action-icon playlist-icon" aria-hidden="true">
+          <Image
+            src={saoBentoSymbol}
+            alt=""
+            width={15}
+            class="playlist-symbol sao-bento-symbol"
+          />
+        </span>
+        {t.saoBentoPlaylist}
+      </a>
+    </div>
+  </div>
+  <Image src={pandeiro} alt="" width={430} class="end-art" loading="lazy" />
+</aside>
+
+<style>
+  .end-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+    align-items: center;
+    gap: clamp(16px, 4vw, 36px);
+    margin-top: clamp(36px, 6vw, 72px);
+    padding: clamp(18px, 4vw, 32px);
+    background: var(--sky-soft);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: 6px 6px 0 var(--coral);
+  }
+
+  .end-copy {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .end-copy h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+
+  .end-actions {
+    display: grid;
+    justify-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .end-actions .btn {
+    min-height: 48px;
+    gap: 8px;
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .playlist-benguela {
+    background: var(--turquoise);
+  }
+
+  .playlist-sao-bento {
+    background: var(--coral);
+  }
+
+  .end-action-icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: var(--border);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  :global(.to-top .end-action-icon) {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: var(--border);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+
+  .app-action-icon {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .playlist-icon {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .playlist-symbol {
+    display: block;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .benguela-symbol {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sao-bento-symbol {
+    width: 15px;
+    height: 18px;
+    translate: 1px 0;
+    object-fit: fill;
+  }
+
+  .end-art {
+    display: block;
+    width: min(100%, 430px);
+    height: auto;
+    justify-self: center;
+  }
+
+  @media (max-width: 560px) {
+    .end-card {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .end-copy {
+      justify-items: center;
+    }
+  }
+</style>
