@@ -66,6 +66,8 @@ const he = {
     keepPlaying: 'איזה שיר נשיר עכשיו?',
     backToTop: 'חזרה לראש הרשימה',
     installApp: 'איך להתקין את האפליקציה',
+    benguelaPlaylist: 'פלייליסט שירי בנגלה ביוטיוב',
+    saoBentoPlaylist: 'פלייליסט שירי סאו בנטו ביוטיוב',
   },
   like: {
     add: 'הוספה למועדפים',
@@ -217,6 +219,8 @@ const en: typeof he = {
     keepPlaying: 'Which song shall we sing next?',
     backToTop: 'Back to top',
     installApp: 'How to install the app',
+    benguelaPlaylist: 'Benguela songs playlist on YouTube',
+    saoBentoPlaylist: 'São Bento songs playlist on YouTube',
   },
   like: {
     add: 'Add to favorites',
@@ -369,6 +373,8 @@ const pt: typeof he = {
     keepPlaying: 'Qual cantiga vamos cantar agora?',
     backToTop: 'Voltar ao início',
     installApp: 'Como instalar o aplicativo',
+    benguelaPlaylist: 'Playlist de cantigas de Benguela no YouTube',
+    saoBentoPlaylist: 'Playlist de cantigas de São Bento no YouTube',
   },
   like: {
     add: 'Adicionar às favoritas',
