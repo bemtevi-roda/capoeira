@@ -74,6 +74,10 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
             />
             {t.installApp}
           </a>
+          <a class="btn" href="#songs-title">
+            <Image src={bemtevi} alt="" width={28} class="end-action-icon" loading="lazy" />
+            {t.backToTop}<span aria-hidden="true">↑</span>
+          </a>
         </div>
       </div>
       <Image src={pandeiro} alt="" width={430} class="end-art" loading="lazy" />
@@ -93,10 +97,22 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
   // Floating "back to top" button: shown once the search bar has scrolled out of view.
   const toTop = document.querySelector<HTMLElement>('[data-to-top]');
   const search = document.querySelector('[data-search]');
-  if (toTop && search) {
-    new IntersectionObserver(([entry]) => {
-      toTop.dataset.visible = String(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-    }).observe(search);
+  const endCard = document.querySelector('.end-card');
+  if (toTop && search && endCard) {
+    let searchPassed = false;
+    let endCardVisible = false;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === search) {
+          searchPassed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        } else if (entry.target === endCard) {
+          endCardVisible = entry.isIntersecting;
+        }
+      }
+      toTop.dataset.visible = String(searchPassed && !endCardVisible);
+    });
+    observer.observe(search);
+    observer.observe(endCard);
   }
 </script>
 
