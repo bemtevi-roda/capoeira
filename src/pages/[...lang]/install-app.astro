@@ -67,7 +67,7 @@ const dir = LANGUAGES[locale].dir;
     <div class="back-actions">
       <a class="btn" href={localePath(locale, 'about/')}>{t.backToAbout}</a>
       <a class="btn" href={localePath(locale)}>
-        <Image src={bemtevi} alt="" width={28} class="back-songs-icon" loading="lazy" />
+        <Image src={bemtevi} alt="" width={36} class="bird-action-icon" loading="lazy" />
         {t.backToSongs}
       </a>
     </div>
@@ -175,16 +175,7 @@ const dir = LANGUAGES[locale].dir;
     gap: 8px;
   }
 
-  .back-songs-icon {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border: var(--border);
-    border-radius: 50%;
-    box-shadow: var(--shadow-sm);
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
+
 
   @media (max-width: 640px) {
     .platforms {

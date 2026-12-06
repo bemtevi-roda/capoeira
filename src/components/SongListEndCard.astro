@@ -19,7 +19,7 @@ const t = UI[locale].home;
     <h2 id="end-title">{t.keepPlaying}</h2>
     <div class="end-actions">
       <a class="btn" href="#songs-title">
-        <Image src={bemtevi} alt="" width={28} class="end-action-icon" loading="lazy" />
+        <Image src={bemtevi} alt="" width={36} class="bird-action-icon" loading="lazy" />
         {t.backToTop}<span aria-hidden="true">↑</span>
       </a>
       <a class="btn" href={localePath(locale, 'install-app/')}>
@@ -27,8 +27,8 @@ const t = UI[locale].home;
           class="end-action-icon app-action-icon"
           src={`${import.meta.env.BASE_URL}icon-192.png`}
           alt=""
-          width="28"
-          height="28"
+          width="36"
+          height="36"
           loading="lazy"
         />
         {t.installApp}
@@ -136,18 +136,9 @@ const t = UI[locale].home;
     object-position: 50% 30%;
   }
 
-  :global(.to-top .end-action-icon) {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border: var(--border);
-    border-radius: 50%;
-    box-shadow: var(--shadow-sm);
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-
   .app-action-icon {
+    width: 36px;
+    height: 36px;
     border: 0;
     box-shadow: none;
   }
@@ -157,6 +148,7 @@ const t = UI[locale].home;
     place-items: center;
     overflow: hidden;
     background: var(--paper);
+    box-shadow: none;
   }
 
   .playlist-symbol {

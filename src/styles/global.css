@@ -166,6 +166,17 @@ p {
   background: var(--yellow);
 }
 
+.bird-action-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
 .btn.view-toggle {
   padding: 5px 11px;
   font-size: 0.82rem;

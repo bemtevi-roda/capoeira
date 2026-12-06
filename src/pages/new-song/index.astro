@@ -207,7 +207,7 @@ const songsUrl = new URL(`${import.meta.env.BASE_URL}songs/`, Astro.site).href;
 
     <p class="back-to-songs">
       <a class="btn" href={localePath('en')}>
-        <Image src={bemtevi} alt="" width={28} class="bird-icon" loading="lazy" />
+        <Image src={bemtevi} alt="" width={36} class="bird-action-icon" loading="lazy" />
         Back to Songs
       </a>
     </p>
@@ -291,17 +291,6 @@ const songsUrl = new URL(`${import.meta.env.BASE_URL}songs/`, Astro.site).href;
   .back-to-songs .btn {
     min-height: 48px;
     gap: 8px;
-  }
-
-  .bird-icon {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border: var(--border);
-    border-radius: 50%;
-    box-shadow: var(--shadow-sm);
-    object-fit: cover;
-    object-position: 50% 30%;
   }
 
   .session {
