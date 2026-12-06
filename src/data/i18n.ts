@@ -9,9 +9,9 @@ export const DEFAULT_LOCALE: Locale = 'he';
 
 export const LANGUAGES = {
   /** `label` is what the language menu shows; `dir` is the direction of prose (the page layout stays left-to-right). */
-  he: { label: 'עברית', lang: 'he', dir: 'rtl', ogLocale: 'he_IL' },
+  he: { label: 'HE', lang: 'he', dir: 'rtl', ogLocale: 'he_IL' },
   en: { label: 'EN', lang: 'en', dir: 'ltr', ogLocale: 'en_US' },
-  pt: { label: 'Português', lang: 'pt-BR', dir: 'ltr', ogLocale: 'pt_BR' },
+  pt: { label: 'PT', lang: 'pt-BR', dir: 'ltr', ogLocale: 'pt_BR' },
 } as const satisfies Record<Locale, { label: string; lang: string; dir: 'rtl' | 'ltr'; ogLocale: string }>;
 
 /** `getStaticPaths` entries for a `[...lang]` route: Hebrew has no prefix; English and Portuguese do. */
@@ -66,8 +66,9 @@ const he = {
     keepPlaying: 'איזה שיר נשיר עכשיו?',
     backToTop: 'חזרה לראש הרשימה',
     installApp: 'איך להתקין את האפליקציה',
-    benguelaPlaylist: 'פלייליסט שירי בנגלה ביוטיוב',
-    saoBentoPlaylist: 'פלייליסט שירי סאו בנטו ביוטיוב',
+    playlistHint: 'להאזנה לכל השירים, בחרו פלייליסט:',
+    benguelaPlaylist: 'פלייליסט בנגלה',
+    saoBentoPlaylist: 'פלייליסט סאו בנטו',
   },
   like: {
     add: 'הוספה למועדפים',
@@ -219,8 +220,9 @@ const en: typeof he = {
     keepPlaying: 'Which song shall we sing next?',
     backToTop: 'Back to top',
     installApp: 'How to install the app',
-    benguelaPlaylist: 'Benguela songs playlist on YouTube',
-    saoBentoPlaylist: 'São Bento songs playlist on YouTube',
+    playlistHint: 'To listen to all the songs, choose a playlist:',
+    benguelaPlaylist: 'Benguela playlist',
+    saoBentoPlaylist: 'São Bento playlist',
   },
   like: {
     add: 'Add to favorites',
@@ -373,8 +375,9 @@ const pt: typeof he = {
     keepPlaying: 'Qual cantiga vamos cantar agora?',
     backToTop: 'Voltar ao início',
     installApp: 'Como instalar o aplicativo',
-    benguelaPlaylist: 'Playlist de cantigas de Benguela no YouTube',
-    saoBentoPlaylist: 'Playlist de cantigas de São Bento no YouTube',
+    playlistHint: 'Para ouvir todas as cantigas, escolha uma playlist:',
+    benguelaPlaylist: 'Playlist de Benguela',
+    saoBentoPlaylist: 'Playlist de São Bento',
   },
   like: {
     add: 'Adicionar às favoritas',
