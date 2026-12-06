@@ -21,7 +21,7 @@ export function initBackToTop(): void {
         : endCard.getBoundingClientRect().top;
     const endCardTop = endCard.getBoundingClientRect().top;
     const viewportBottom = window.innerHeight;
-    const fadeLead = Math.min(160, viewportBottom * 0.2);
+    const fadeLead = Math.min(80, viewportBottom * 0.1);
     const fadeEndInset = Math.min(480, viewportBottom * 0.2);
     let opacity = 1;
 

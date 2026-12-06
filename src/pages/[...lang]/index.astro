@@ -154,7 +154,8 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
   .to-top {
     position: fixed;
     inset-block-end: max(20px, calc(env(safe-area-inset-bottom) + 12px));
-    right: max(var(--gutter), calc(env(safe-area-inset-right) + 12px));
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 30;
     min-height: 48px;
     opacity: 0;
