@@ -19,6 +19,11 @@ lyrics: |
   Mostrando o que Mestre Bimba
   Antes já previa tudo
 
+  Quem quiser me conhecer
+  Pode vir me visitar
+  O meu nome é Capoeira
+  Capoeira Abadá
+
   Nesse mundo tão pequeno
   Onde toca o berimbau
   Vou jogando capoeira
@@ -28,11 +33,6 @@ lyrics: |
   Onde o berimbau me levar
   Sempre me sinto em casa
   Onde tiver Abadá
-
-  Quem quiser me conhecer
-  Pode vir me visitar
-  O meu nome é capoeira
-  Capoeira Abadá
 
   Quem quiser saber meu nome
   Nem precisa perguntar
@@ -53,21 +53,21 @@ hebrew: |
   את הקפואירה ברחבי העולם
   ולהראות את מה שמסטרה בימבה
   כבר חזה בעבר
-
-  בעולם הזה, הקטן כל כך,
-  בכל מקום שבו הברימבאו מנגן
-  אני משחק קפואירה
-  מאנגולה וריז'יונאל
-
-  במסעותיי ברחבי העולם,
-  לאן שהברימבאו יוביל אותי
-  אני תמיד מרגיש בבית
-  בכל מקום שבו נמצאת "אבאדה"
-
+  
   אם תרצו להכיר אותי
   בואו לבקר
   שמי הוא קפואירה,
   קפואירה אבאדה
+
+  העולם הזה כל כך קטן,
+  בכל מקום שבו הברימבאו מנגן
+  אני אמשיך לשחק קפואירה
+  בסגנון אנגולה ריז'יונאל
+
+  במסעותיי ברחבי העולם,
+  לאן שהברימבאו מוביל אותי
+  אני תמיד מרגיש בבית
+  בכל מקום שבו נמצאת *אבאדה*
 
   אם תרצו לדעת את שמי,
   אין אפילו צורך לשאול
@@ -89,7 +89,12 @@ english: |
   Showing what Mestre Bimba
   Had already foreseen long ago
 
-  In this world, so small
+  Whoever wants to get to know me
+  Can come and visit me
+  My name is Capoeira
+  Capoeira Abadá
+
+  This world is so small
   Wherever the berimbau plays
   I go on playing capoeira
   From Angola to Regional
@@ -99,15 +104,10 @@ english: |
   I always feel at home
   Wherever there is Abadá
 
-  Whoever wants to get to know me
-  Can come and visit me
-  My name is capoeira
-  Capoeira Abadá
-
   Whoever wants to know my name
   Doesn't even need to ask
   My name is Capoeira
-  My surname, Abadá
+  My surname is Abadá
 
   Across most of the world
   He dedicated his life
