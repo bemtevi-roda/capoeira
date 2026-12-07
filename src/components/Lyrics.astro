@@ -6,13 +6,14 @@ interface Props {
   stanzas: Stanza[];
   /** The language of the translation lines (the page's language). */
   locale: Locale;
+  indentation: boolean;
 }
 
-const { stanzas, locale } = Astro.props;
+const { stanzas, locale, indentation } = Astro.props;
 const dir = LANGUAGES[locale].dir;
 ---
 
-<div class="lyrics" lang="pt-BR" dir="ltr" data-lyrics>
+<div class:list={['lyrics', { 'no-coro-indent': !indentation }]} lang="pt-BR" dir="ltr" data-lyrics>
   {
     stanzas.map((stanza, i) => (
       <div class="stanza">
@@ -106,6 +107,10 @@ const dir = LANGUAGES[locale].dir;
     margin-inline-start: calc(2em - 8px);
     color: var(--coro);
     font-weight: 650;
+  }
+
+  .lyrics.no-coro-indent .line.coro {
+    margin-inline-start: -8px;
   }
 
   .repeat {

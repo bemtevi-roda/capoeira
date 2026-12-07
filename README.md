@@ -341,6 +341,7 @@ The token stays in your browser and is only sent to GitHub. Delete it any time o
 | `imageTall`                  | no       | 4:5 crop of the picture: the card thumbnail on phones.          |
 | `imageAlt`                   | no       | Hebrew description of the picture, for screen readers.          |
 | `imageAltEn`                 | no       | English description of the picture.                             |
+| `indentation`                | no       | Set to `false` to align coro lines with the song-page margin; the print sheet is unchanged. |
 | `youtube`                    | no       | 11-character YouTube video id.                                  |
 | `youtubeStart`               | no       | Start the video at this many seconds.                           |
 | `lyrics`                     | yes      | Portuguese lyrics.                                              |

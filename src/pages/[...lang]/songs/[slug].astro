@@ -124,7 +124,7 @@ if (socialSource) {
 
     <div class="song-layout">
       <section class="card lyrics-card" aria-label={t.lyrics}>
-        <Lyrics stanzas={stanzas} locale={locale} />
+        <Lyrics stanzas={stanzas} locale={locale} indentation={song.data.indentation} />
         <div class="toolbar">
           {
             translated && (

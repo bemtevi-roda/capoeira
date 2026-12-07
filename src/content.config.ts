@@ -30,6 +30,8 @@ const songs = defineCollection({
         /** Picture description for screen readers, in Hebrew (and in English). */
         imageAlt: z.string().default(''),
         imageAltEn: z.string().default(''),
+        /** Disable the visual indentation of coro lines on the song page (not on the print sheet). */
+        indentation: z.boolean().default(true),
         /** YouTube video id (the 11 characters after youtu.be/ or watch?v=). */
         youtube: z
           .string()
