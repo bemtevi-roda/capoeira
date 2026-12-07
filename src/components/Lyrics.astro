@@ -109,8 +109,10 @@ const dir = LANGUAGES[locale].dir;
     font-weight: 650;
   }
 
-  .lyrics.no-coro-indent .line.coro {
-    margin-inline-start: -8px;
+  @media (max-width: 560px) {
+    .lyrics.no-coro-indent .line.coro {
+      margin-inline-start: -8px;
+    }
   }
 
   .repeat {

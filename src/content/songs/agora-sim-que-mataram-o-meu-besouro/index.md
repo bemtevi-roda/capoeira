@@ -2,6 +2,7 @@
 creation-time: "2026-12-07T21:59:33.575Z"
 titles: ["Agora Sim, Que Mataram o Meu Besouro"]
 tags: [sao-bento]
+image: ./cover.jpg
 youtube: LPhEZAlTs9s
 lyrics: |
   Agora sim, que mataram o meu Besouro
