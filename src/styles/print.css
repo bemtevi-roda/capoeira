@@ -2,7 +2,7 @@
 
 @page {
   size: A4;
-  margin: 8mm;
+  margin: 10mm;
 }
 
 .print-sheet {
@@ -132,8 +132,10 @@
   .print-sheet {
     display: flex;
     flex-direction: column;
-    width: auto;
-    height: 278mm; /* the printable height is 281mm; never spill onto a second page */
+    width: 100%;
+    max-width: 190mm;
+    margin-inline: auto;
+    height: 274mm; /* leave room inside the 277mm printable height; never spill onto a second page */
     overflow: hidden;
   }
 

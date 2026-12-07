@@ -7,7 +7,7 @@
  * Only if no size avoids wrapping (an extremely long song) is wrapping allowed.
  */
 
-// A4 is 210 × 297mm; print.css sets 8mm @page margins → 194 × 281mm printable.
+// A4 is 210 × 297mm; print.css sets 10mm @page margins → 190 × 277mm printable.
 // Measure a little smaller to absorb differences between browsers' margins and font rounding.
 const PRINT_WIDTH_MM = 190;
 const MAX_HEIGHT = (274 * 96) / 25.4; // px
