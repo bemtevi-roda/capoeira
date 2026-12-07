@@ -5,6 +5,7 @@ tags: [benguela]
 image: ./cover.jpg
 imageAlt: "pego o berimbau"
 imageAltEn: "pego o berimbau"
+youtube: 1ZkxDQbLQi0
 lyrics: |
   Tem uma hora que o corpo balança
   A alma cansa
