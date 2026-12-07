@@ -5,6 +5,7 @@ tags: [benguela]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageTall: ./tall.jpg
+indentation: False
 imageAlt: "רודה של קפואירה: שחקנים בבגדים לבנים מסביב למשחק נמוך על הרצפה"
 imageAltEn: "A capoeira roda: players in white around a low game on the floor"
 youtube: pbBDsS61riU

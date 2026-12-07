@@ -4,6 +4,7 @@ titles: ["Eu quero ver você vencer"]
 hidden: False
 tags: [benguela]
 image: ./cover.jpg
+indentation: False
 imageTall: ./tall.jpg
 imageAlt: "Guatambo"
 youtube: huZwtbp-9rc

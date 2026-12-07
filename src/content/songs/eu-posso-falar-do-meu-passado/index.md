@@ -7,6 +7,7 @@ image: ./cover.jpg
 imageWide: ./wide.jpg
 imageAlt: "Finta de au"
 imageAltEn: "Finta de au"
+indentation: False
 youtube: 2mOd6SBJKnM
 lyrics: |
   > Eu posso falar do meu passado

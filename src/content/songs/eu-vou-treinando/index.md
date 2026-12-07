@@ -5,6 +5,7 @@ tags: [sao-bento]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageTall: ./tall.jpg
+indentation: False
 youtube: x9yOtxlTfUQ
 lyrics: |
   > Eu vou treinando querendo melhorar

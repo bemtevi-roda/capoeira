@@ -82,4 +82,8 @@ english: |
   Carrying with them, throughout their life,
   Mestre Bimba as their inspiration
   Oh, *dendê*, oh, tide!
+notesHebrew: |
+  Author: Instrutor Feijão
+notesEnglish: |
+  Author: Instrutor Feijão
 ---
