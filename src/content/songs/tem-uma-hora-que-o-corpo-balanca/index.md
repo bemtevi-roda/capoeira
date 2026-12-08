@@ -7,12 +7,12 @@ imageAlt: "pego o berimbau"
 imageAltEn: "pego o berimbau"
 youtube: 1ZkxDQbLQi0
 lyrics: |
-  Tem uma hora que o corpo balança
-  A alma cansa
-  Até no andado você sente dor
-  E aí que o corpo arrepia,
-  pego o berimbau
-  Eu sou cantador
+  > Tem uma hora que o corpo balança
+  > A alma cansa
+  > Até no andado você sente dor
+  > E aí que o corpo arrepia,
+  > pego o berimbau
+  > Eu sou cantador
 hebrew: |
   יש שעה שהגוף מתנדנד
   הנשמה עייפה

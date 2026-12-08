@@ -8,10 +8,10 @@ imageTall: ./tall.jpg
 imageAlt: ""
 youtube: KqtTQdACii8
 lyrics: |
-  A E I O U
-  U O I E A
-  A E I O U
-  Vem criança vem jogar
+  > A E I O U
+  > U O I E A
+  > A E I O U
+  > Vem criança vem jogar
 
   Eu aprendi a ler
   Aprendi a cantar

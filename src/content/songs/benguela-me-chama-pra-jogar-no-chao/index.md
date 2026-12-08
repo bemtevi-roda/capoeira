@@ -5,13 +5,15 @@ tags: [benguela]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageTall: ./tall.jpg
-indentation: False
+indentation: True
 imageAlt: "רודה של קפואירה: שחקנים בבגדים לבנים מסביב למשחק נמוך על הרצפה"
 imageAltEn: "A capoeira roda: players in white around a low game on the floor"
 youtube: pbBDsS61riU
 lyrics: |
-  > Benguela me chama pra jogar no chão
-  > Benguela me chama pra jogar no chão
+  > Benguela me chama
+  > pra jogar no chão
+  > Benguela me chama
+  > pra jogar no chão
 
   Um jogo malicioso
   De cobra não quer morder
@@ -38,8 +40,10 @@ lyrics: |
   É pra ensinar um dia
   Primeiro tem que aprender
 hebrew: |
-  > בנגלה קוראת לי לשחק נמוך, על הרצפה
-  > בנגלה קוראת לי לשחק נמוך, על הרצפה
+  בנגלה קוראת לי
+  לשחק נמוך, על הרצפה
+  בנגלה קוראת לי
+  לשחק נמוך, על הרצפה
 
   משחק ערמומי
   של נחש שלא רוצה להכיש
@@ -66,8 +70,10 @@ hebrew: |
   וכדי ללמד יום אחד
   קודם צריך ללמוד
 english: |
-  > Benguela calls me to play low, on the ground
-  > Benguela calls me to play low, on the ground
+  Benguela calls me
+  to play low, on the ground
+  Benguela calls me
+  to play low, on the ground
 
   A crafty game
   Of a snake that won't bite

@@ -4,6 +4,7 @@ titles: ["As vezes você não entende a capoeira"]
 tags: [benguela]
 image: ./cover.jpg
 imageAlt: ""
+indentation: False
 youtube: 2DVYYSdvHgI
 lyrics: |
   > As vezes você não entende a capoeira

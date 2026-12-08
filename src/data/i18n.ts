@@ -64,7 +64,7 @@ const he = {
     countMany: '{n} שירים',
     noResults: 'לא מצאנו שיר כזה. נסו מילה אחרת או בטלו את הסינון.',
     keepPlaying: 'איזה שיר נשיר עכשיו?',
-    backToTop: 'חזרה לראש הרשימה',
+    backToTop: 'לראש הרשימה',
     installApp: 'איך להתקין את האפליקציה',
     playlistHint: 'להאזנה לכל השירים, בחרו פלייליסט:',
     benguelaPlaylist: 'פלייליסט בנגלה',

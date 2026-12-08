@@ -11,9 +11,11 @@ indentation: False
 youtube: 2mOd6SBJKnM
 lyrics: |
   > Eu posso falar do meu passado
-  > Que meu presente, está busca do futuro
+  > Que meu presente,
+  > está busca do futuro
   > Eu acredito na capoeira
-  > acende a luz que eu não vou viver mais no escuro
+  > acende a luz
+  > que eu não vou viver mais no escuro
 
   Muitos vão dizer que era sorte
   Outros vão dizer que era talento
@@ -36,9 +38,11 @@ lyrics: |
   E minha luz vou deixar acesa para você
 hebrew: |
   אני יכול לדבר על עברי
-  בעוד ההווה שלי מחפש את העתיד
+  בעוד ההווה שלי
+  מחפש את העתיד
   אני מאמין בקפואירה
-  האירו את הדרך, כי לא אחיה עוד באפלה
+  האירו את הדרך,
+  כי לא אחיה עוד באפלה
 
   רבים יאמרו שזה היה מזל
   אחרים יאמרו שזה היה כישרון
@@ -61,9 +65,11 @@ hebrew: |
   ואשמור על האור שלי דולק עבורך
 english: |
   I can speak of my past
-  While my present seeks out the future
+  While my present
+  seeks out the future
   I believe in capoeira
-  Light the way, for I will no longer live in the dark
+  Light the way,
+  for I will no longer live in the dark
 
   Many will say it was luck
   Others will say it was talent
