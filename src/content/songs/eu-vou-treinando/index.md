@@ -11,7 +11,8 @@ lyrics: |
   > Eu vou treinando querendo melhorar
   > Eu vou treinando querendo aprender
   > E não se explica esse vicio de treinar
-  > Tem gente que tem e gente querendo ter
+  > Tem gente que tem
+  > e gente querendo ter
 
   Quem quer seguir firme nesta caminhada
   Não deve nunca esmorecer
@@ -33,10 +34,11 @@ lyrics: |
   escute amigo o que eu lhe digo ver se acorda
   É na cabeça que fica a graduação
 hebrew: |
-  > אני ממשיך להתאמן, רוצה להשתפר
-  > אני ממשיך להתאמן, רוצה ללמוד
-  > ואי אפשר להסביר את ההתמכרות הזאת לאימונים
-  > יש מי שיש לו אותה, ויש מי שרוצה שתהיה לו
+  אני ממשיך להתאמן, רוצה להשתפר
+  אני ממשיך להתאמן, רוצה ללמוד
+  ואי אפשר להסביר את ההתמכרות הזאת לאימונים
+  יש מי שיש לו אותה,
+  ויש מי שרוצה שתהיה לו
 
   מי שרוצה להתמיד בדרך הזאת
   לעולם אל לו להתייאש
@@ -58,10 +60,11 @@ hebrew: |
   תקשיב, חבר, למה שאני אומר לך, ותתעורר
   הדרגה נמצאת בראש
 english: |
-  > I keep on training, wanting to improve
-  > I keep on training, wanting to learn
-  > And there's no explaining this addiction to training
-  > Some people have it, and some want to have it
+  I keep on training, wanting to improve
+  I keep on training, wanting to learn
+  And there's no explaining this addiction to training
+  Some people have it,
+  and some want to have it
 
   Whoever wants to stay firm on this journey
   Must never lose heart
