@@ -141,8 +141,10 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   if (countElement) {
     void (async () => {
       try {
-        const response = await fetch('https://bemtevi.goatcounter.com/counter/TOTAL.json?start=2026-12-08');
-        if (!response.ok) return;
+        const response = await fetch('https://bemtevi.goatcounter.com/counter/%2F.json?start=2026-12-08', {
+          cache: 'no-store',
+        });
+        if (!response.ok && response.status !== 404) return;
 
         const data: unknown = await response.json();
         if (!data || typeof data !== 'object' || !('count' in data) || typeof data.count !== 'string') return;
