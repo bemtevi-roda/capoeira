@@ -110,6 +110,9 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
           {formattedTime}
         </time>
       </p>
+      <p class="visitor-count">
+        <span data-goatcounter-count data-label={t.visitorCountLabel}>👁 -1 {t.visitorCountLabel} 8.12.26</span>
+      </p>
     </section>
 
     <div class="about-actions">
@@ -131,6 +134,29 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     </div>
   </div>
 </Base>
+
+<script>
+  const countElement = document.querySelector<HTMLElement>('[data-goatcounter-count]');
+
+  if (countElement) {
+    void (async () => {
+      try {
+        const response = await fetch('https://bemtevi.goatcounter.com/counter/TOTAL.json?start=2026-12-08');
+        if (!response.ok) return;
+
+        const data: unknown = await response.json();
+        if (!data || typeof data !== 'object' || !('count' in data) || typeof data.count !== 'string') return;
+
+        const label = countElement.dataset.label;
+        if (!label) return;
+
+        countElement.textContent = `👁 ${data.count} ${label} 8.12.26`;
+      } catch {
+        // Keep the fallback count when the public endpoint is unavailable.
+      }
+    })();
+  }
+</script>
 
 <style>
   .about {
@@ -280,10 +306,6 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
   .admin-card p {
     margin: 0;
-  }
-
-  .admin-card .admin-last-updated {
-    margin-block-start: 10px;
   }
 
   .last-updated-icon {
