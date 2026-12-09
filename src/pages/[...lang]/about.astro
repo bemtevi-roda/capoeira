@@ -80,6 +80,11 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
         ))}
         {site.siteThanksOutro}
       </p>
+      <p class="site-thanks design-thanks">
+        {site.designerThanksIntro}
+        <strong class="name-pill designer-name">{site.designerName}</strong>
+        {site.designerThanksOutro}
+      </p>
       <p class="site-thanks site-credit">
         <img
           class="credit-logo"
@@ -355,11 +360,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   }
 
   .site-thanks {
-    margin: 48px 0 0;
-  }
-
-  .site-credit {
-    margin-top: 48px;
+    margin: 28px 0 0;
   }
 
   .credit-logo {
@@ -385,6 +386,10 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
   .site-credit .name-pill {
     background: var(--lavender);
+  }
+
+  .site-thanks .designer-name {
+    background: #ffe08a;
   }
 
   .about-actions {

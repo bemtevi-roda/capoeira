@@ -104,7 +104,7 @@ const he = {
   },
   about: {
     title: 'אודות',
-    thanks: 'תודה!',
+    thanks: 'תודות',
     adminTitle: 'ניהול האתר',
     adminAction: 'הוספת או עריכת שיר',
     adminDescription: 'עריכת תוכן האתר',
@@ -259,7 +259,7 @@ const en: typeof he = {
   },
   about: {
     title: 'About',
-    thanks: 'Thank you!',
+    thanks: 'Thanks',
     adminTitle: 'Site management',
     adminAction: 'Add or edit a song',
     adminDescription: 'Edit site content',
@@ -415,7 +415,7 @@ const pt: typeof he = {
   },
   about: {
     title: 'Sobre',
-    thanks: 'Agradecimentos!',
+    thanks: 'Agradecimentos',
     adminTitle: 'Gestão do site',
     adminAction: 'Adicionar ou editar uma cantiga',
     adminDescription: 'Editar o conteúdo do site',
