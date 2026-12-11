@@ -10,7 +10,7 @@ import YouTube from '../../../components/YouTube.astro';
 import { LANGUAGES, localeParams, localePath, UI, type Locale } from '../../../data/i18n';
 import { TAGS } from '../../../data/tags';
 import { firstLine, hasTranslation, parseLyrics } from '../../../lib/lyrics';
-import { accent, songUrl, sortSongs, translationOf, type Song } from '../../../lib/songs';
+import { accent, notesOf, songUrl, sortSongs, translationOf, type Song } from '../../../lib/songs';
 import { getSongImage } from '../../../lib/song-images';
 
 export async function getStaticPaths() {
@@ -44,7 +44,7 @@ if (song.body?.trim()) {
   throw new Error(`${song.id}: put notes in the notesHebrew / notesEnglish fields, not after the closing ---`);
 }
 // plain text; a blank line starts a new paragraph
-const notesText = locale === 'he' ? song.data.notesHebrew : song.data.notesEnglish;
+const notesText = notesOf(song, locale);
 const notes = notesText?.trim().split(/\n\s*\n/) ?? [];
 const hasNotes = notes.length > 0;
 // link previews crop to landscape, so they get the 4:3 crop when there is one

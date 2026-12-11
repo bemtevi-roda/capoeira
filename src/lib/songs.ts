@@ -1,7 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
-import { localePath, type Locale } from '../data/i18n';
-import { TAGS, type TagId } from '../data/tags';
-import { chooseAccent } from './song-accent';
+import { localePath, type Locale } from '../data/i18n.ts';
+import { TAGS, type TagId } from '../data/tags.ts';
+import { chooseAccent } from './song-accent.ts';
 
 export type Song = CollectionEntry<'songs'>;
 
@@ -25,5 +25,14 @@ export function tagUrl(tag: string, locale: Locale): string {
 /** The song's line-for-line translation into the page's language, if it has one. */
 export function translationOf(song: Song, locale: Locale): string | undefined {
   const text = locale === 'he' ? song.data.hebrew : locale === 'en' ? song.data.english : undefined;
+  return text?.trim() ? text : undefined;
+}
+
+/** Localized notes for a song; Portuguese uses the English notes. */
+export function notesOf(
+  song: { data: { notesHebrew?: string; notesEnglish?: string } },
+  locale: Locale,
+): string | undefined {
+  const text = locale === 'he' ? song.data.notesHebrew : song.data.notesEnglish;
   return text?.trim() ? text : undefined;
 }

@@ -26,6 +26,10 @@
   z-index: -1;
 }
 
+.print-sheet.print-probe .print-title {
+  white-space: nowrap;
+}
+
 /* while measuring "does any line need to wrap?" */
 .print-nowrap .print-line {
   white-space: nowrap;
@@ -35,7 +39,7 @@
   margin: 0 0 0.1em;
   font-family: var(--font-display);
   font-weight: 650;
-  font-size: max(min(1.6em, 34pt), 16pt); /* big text shouldn't make a giant title */
+  font-size: var(--print-title-size, 34pt);
   line-height: 1.1;
 }
 

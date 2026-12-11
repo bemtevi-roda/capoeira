@@ -39,6 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = image ? new URL(image, Astro.site).toString() : new URL(`${base}icon-512.png`, Astro.site).toString();
 const listViewUrl = localePath(locale, 'plain_list_view/');
 const translations = Object.fromEntries(LOCALES.map((l) => [l, localePath(l, path ?? '')])) as Record<Locale, string>;
+const counterSettings = path === '' ? '{"path": "/"}' : undefined;
 const tabs = [
   { id: 'songs', label: t.nav.songs, href: localePath(locale), path: '' },
   { id: 'about', label: t.nav.about, href: localePath(locale, 'about/'), path: 'about/' },
@@ -87,7 +88,7 @@ const tabs = [
     <script
       is:inline
       data-goatcounter="https://bemtevi.goatcounter.com/count"
-      data-goatcounter-settings='{"path": "/"}'
+      data-goatcounter-settings={counterSettings}
       async
       src="https://gc.zgo.at/count.js"
     ></script>
