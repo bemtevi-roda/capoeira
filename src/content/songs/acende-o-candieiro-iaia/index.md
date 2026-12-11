@@ -2,7 +2,7 @@
 creation-time: "2026-11-17T17:09:04+02:00"
 titles: ["Acende o candieiro, Iaiá"]
 hidden: false
-tags: [benguela]
+tags: [sao-bento]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 youtube: pU_jGX1fkTw

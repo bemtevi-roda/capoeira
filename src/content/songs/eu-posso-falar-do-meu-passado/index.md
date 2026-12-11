@@ -2,7 +2,7 @@
 creation-time: "2026-12-03T00:04:18.045Z"
 titles: ["Eu posso falar do meu passado"]
 hidden: False
-tags: [sao-bento]
+tags: [benguela]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageAlt: "Finta de au"

@@ -1,7 +1,7 @@
 ---
 creation-time: "2026-11-16T02:57:31+02:00"
 titles: ["Canarinho da alemanhá"]
-tags: [benguela]
+tags: [sao-bento]
 image: ./cover.jpg
 imageAlt: ""
 imageWide: ./wide.jpg

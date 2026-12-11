@@ -1,7 +1,7 @@
 ---
 creation-time: "2026-11-12T16:54:45+02:00"
 titles: ["Vou lá pra beira do mar"]
-tags: [sao-bento]
+tags: [benguela]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageTall: ./tall.jpg
