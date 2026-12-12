@@ -3,6 +3,7 @@ creation-time: "2026-12-12T09:56:53.083Z"
 titles: ["Sem a capoeira quem sou"]
 tags: [benguela]
 image: ./cover.jpg
+imageTall: ./tall.jpg
 imageAlt: "Benguela"
 imageAltEn: "Benguela"
 youtube: mWTGp0MTUUc
