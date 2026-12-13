@@ -48,7 +48,7 @@ english: |
 
   > Oh yes yes yes, oh no no no
 notesHebrew: |
-  הערה: בפורטוגזית לא מבטאים את האות - M בסוף מילה.
+  בפורטוגזית לא מבטאים את האות - M בסוף מילה.
 notesEnglish: |
-  Note: in Portuguese, the letter M at the end of a word is not pronounced.
+  in Portuguese, the letter M at the end of a word is not pronounced.
 ---

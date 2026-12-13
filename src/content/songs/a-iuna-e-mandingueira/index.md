@@ -2,7 +2,7 @@
 creation-time: "2026-12-03T16:13:59.116Z"
 titles: ["A iuna e Mandingueira","Aqua de beber"]
 hidden: False
-tags: [benguela]
+tags: []
 image: ./cover.jpg
 imageTall: ./tall.jpg
 imageAlt: "Mestre Bimba, 1899 - 1974"
@@ -48,4 +48,12 @@ lyrics: |
   Volta ao mundo
 
   > ieh, Volta ao mundo camara
+notesHebrew: |
+  בסרטון היוטיוב שבדף, שומעים את הקול המקורי של מסטרה בימבה.
+
+  סגנון בקפוארה: Ladainha
+notesEnglish: |
+  In the YouTube video on the page, you can hear the original voice of Mestre Bimba.
+
+  Capoeira style: Ladainha
 ---

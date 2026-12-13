@@ -77,4 +77,8 @@ english: |
   And the star left over
   I'd keep for myself
   But I'm going, I'm going…
+notesHebrew: |
+  מחבר: José Tadeu Carneiro Cardoso
+notesEnglish: |
+  Autor: José Tadeu Carneiro Cardoso
 ---
