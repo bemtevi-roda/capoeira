@@ -1,8 +1,10 @@
 ---
 creation-time: "2026-12-13T13:32:17.690Z"
-titles: ["Seus olhos parecem dois"]
+titles: ["Seus olhos parecem dois rios"]
 tags: [benguela]
 image: ./cover.jpg
+imageTall: ./tall.jpg
+imageWide: ./wide.jpg
 imageAlt: ""
 youtube: M-Zr1fIkryg
 lyrics: |
