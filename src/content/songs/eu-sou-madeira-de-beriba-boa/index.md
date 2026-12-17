@@ -21,12 +21,12 @@ lyrics: |
 
   Eu sou seu Bimba, eu sou da Bahia
   Eu sou seu Pastinha, eu sou do mundo a fora
-  Mandigueiro, eu sou jogador
+  Mandingueiro, eu sou jogador
   De Regional, de Capoeira Angola
 
   Eu sou cana que faz a garapa
   Eu sou melado que faz rapadura
-  Mandigueiro, eu sou jogador
+  Mandingueiro, eu sou jogador
   Sou refinado Capoeira pura
 hebrew: |
   > אני עץ ביריבה טוב

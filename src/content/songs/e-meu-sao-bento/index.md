@@ -2,6 +2,9 @@
 creation-time: "2026-12-14T16:07:20.659Z"
 titles: ["E meu são Bento"]
 tags: [sao-bento]
+indentation: false
+image: ./cover.jpg
+imageTall: ./tall.jpg
 youtube: _eLUeqBD4F4
 lyrics: |
   > E meu são Bento meu São Bento e

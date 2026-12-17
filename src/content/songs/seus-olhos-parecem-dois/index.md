@@ -2,6 +2,7 @@
 creation-time: "2026-12-13T13:32:17.690Z"
 titles: ["Seus olhos parecem dois rios"]
 tags: [benguela]
+indentation: false
 image: ./cover.jpg
 imageTall: ./tall.jpg
 imageWide: ./wide.jpg

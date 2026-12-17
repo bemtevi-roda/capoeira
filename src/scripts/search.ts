@@ -125,6 +125,19 @@ export function initSearch() {
     if (newest) url.searchParams.set('sort', 'newest');
     if (likedOnly) url.searchParams.set('liked', '1');
     history.replaceState(null, '', url);
+    syncViewToggle(url);
+  }
+
+  function syncViewToggle(url: URL) {
+    const toggle = document.querySelector<HTMLAnchorElement>('a.view-toggle');
+    if (!toggle) return;
+    const target = new URL(toggle.href, location.href);
+    for (const key of ['q', 'tag', 'sort', 'liked']) {
+      target.searchParams.delete(key);
+      const value = url.searchParams.get(key);
+      if (value) target.searchParams.set(key, value);
+    }
+    toggle.href = `${target.pathname}${target.search}${target.hash}`;
   }
 
   function readUrl() {
@@ -137,6 +150,7 @@ export function initSearch() {
     likedButton.setAttribute('aria-pressed', String(likedOnly));
     for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.tag === tag));
     apply();
+    syncViewToggle(new URL(location.href));
   }
 
   list.addEventListener('click', (event) => {
@@ -144,6 +158,13 @@ export function initSearch() {
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>('a.song-card, a.song-row');
     if (!link || !list.contains(link)) return;
+
+    const query = input.value.trim();
+    if (query) {
+      const target = new URL(link.href, location.href);
+      target.searchParams.set('q', query);
+      link.href = `${target.pathname}${target.search}${target.hash}`;
+    }
 
     const songs: SongNavigationEntry[] = visibleItems.flatMap((item) => {
       const title = item.querySelector<HTMLElement>('.song-card h3, .row-title')?.textContent?.trim();

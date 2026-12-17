@@ -102,6 +102,12 @@ const dir = LANGUAGES[locale].dir;
     border-radius: 8px;
   }
 
+  mark[data-search-mark] {
+    background: color-mix(in srgb, var(--yellow) 58%, transparent);
+    color: inherit;
+    border-radius: 3px;
+  }
+
   /* coro (chorus/response) lines are bold, as in the group's original songbook */
   .line.coro {
     margin-inline-start: calc(2em - 8px);

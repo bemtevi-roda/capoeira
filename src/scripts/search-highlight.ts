@@ -1,0 +1,55 @@
+import { fold, foldedMatchRanges } from '../lib/text';
+
+function clearMarks(root: HTMLElement): void {
+  for (const mark of [...root.querySelectorAll('mark[data-search-mark]')]) {
+    mark.replaceWith(...mark.childNodes);
+  }
+  root.normalize();
+}
+
+function highlightRoot(root: HTMLElement, words: string[]): void {
+  clearMarks(root);
+  if (words.length === 0) return;
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement?.closest('mark[data-search-mark]')) continue;
+    if (node.textContent?.trim()) nodes.push(node as Text);
+  }
+
+  for (const node of nodes) {
+    const text = node.textContent ?? '';
+    const ranges = foldedMatchRanges(text, words);
+    for (const range of [...ranges].reverse()) {
+      if (range.start >= range.end || range.end > text.length) continue;
+      const domRange = document.createRange();
+      domRange.setStart(node, range.start);
+      domRange.setEnd(node, range.end);
+      const mark = document.createElement('mark');
+      mark.dataset.searchMark = '';
+      try {
+        domRange.surroundContents(mark);
+      } catch {
+        // Leave mixed-content text nodes unchanged if the range cannot be isolated.
+      }
+    }
+  }
+}
+
+export function initSearchHighlight(): void {
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-lyrics]')];
+  if (roots.length === 0) return;
+
+  const apply = () => {
+    const query = new URL(location.href).searchParams.get('q')?.trim() ?? '';
+    const words = fold(query).split(' ').filter(Boolean);
+    for (const root of roots) {
+      highlightRoot(root, words);
+    }
+  };
+
+  apply();
+  window.addEventListener('popstate', apply);
+  window.addEventListener('pageshow', apply);
+}
