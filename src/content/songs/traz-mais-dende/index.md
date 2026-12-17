@@ -3,6 +3,7 @@ creation-time: "2026-12-17T16:37:25.920Z"
 titles: ["Traz mais dendê"]
 tags: [sao-bento]
 image: ./cover.jpg
+imageWide: ./wide.jpg
 imageAlt: "mestrando pretinho"
 imageAltEn: "mestrando pretinho"
 lyrics: |
