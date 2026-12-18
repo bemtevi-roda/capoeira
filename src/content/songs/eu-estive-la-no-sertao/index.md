@@ -3,6 +3,7 @@ creation-time: "2026-12-18T20:18:41.188Z"
 titles: ["Eu estive lá no sertão"]
 tags: [benguela]
 image: ./cover.jpg
+imageWide: ./wide.jpg
 imageAlt: "Professor Pupunha"
 imageAltEn: "Professor Pupunha"
 youtube: eaHwA1I1wic
