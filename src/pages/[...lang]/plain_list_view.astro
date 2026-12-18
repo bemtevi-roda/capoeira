@@ -79,7 +79,7 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
     <SongListEndCard locale={locale} />
   </section>
 
-  <a class="btn to-top" href="#songs-title" dir={dir} data-to-top>
+  <a class="btn to-top" href="#" dir={dir} data-to-top>
     <Image src={bemtevi} alt="" width={36} class="bird-action-icon" loading="lazy" />
     {t.backToTop}<span aria-hidden="true">↑</span>
   </a>

@@ -6,8 +6,9 @@ export function initBackToTop(): void {
   const endCard = document.querySelector('.end-card');
   if (!toTop || !search || !songList || !empty || !endCard) return;
 
-  let searchPassed = false;
   let updateScheduled = false;
+  const fadeInStart = 240;
+  const fadeInDistance = 480;
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   const updateToTop = () => {
     updateScheduled = false;
@@ -36,8 +37,9 @@ export function initBackToTop(): void {
       opacity = Math.min(opacity, 0.5 * (1 - progress));
     }
 
+    opacity *= clamp((fadeInStart - search.getBoundingClientRect().top) / fadeInDistance);
     toTop.style.setProperty('--to-top-opacity', String(opacity));
-    toTop.dataset.visible = String(searchPassed && opacity > 0);
+    toTop.dataset.visible = String(opacity > 0);
   };
   const scheduleUpdate = () => {
     if (!updateScheduled) {
@@ -45,11 +47,6 @@ export function initBackToTop(): void {
       requestAnimationFrame(updateToTop);
     }
   };
-  const observer = new IntersectionObserver(([entry]) => {
-    searchPassed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-    scheduleUpdate();
-  });
-  observer.observe(search);
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
 

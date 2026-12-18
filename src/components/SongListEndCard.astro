@@ -18,7 +18,7 @@ const t = UI[locale].home;
   <div class="end-copy">
     <h2 id="end-title">{t.keepPlaying}</h2>
     <div class="end-actions">
-      <a class="btn" href="#songs-title">
+      <a class="btn" href="#">
         <Image src={bemtevi} alt="" width={36} class="bird-action-icon" loading="lazy" />
         {t.backToTop}<span aria-hidden="true">↑</span>
       </a>
@@ -113,7 +113,8 @@ const t = UI[locale].home;
   .playlist-hint {
     margin: 0;
     color: var(--ink-soft);
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 600;
     line-height: 1.4;
   }
 

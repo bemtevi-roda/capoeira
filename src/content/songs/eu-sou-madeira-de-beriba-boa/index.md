@@ -29,10 +29,10 @@ lyrics: |
   Mandingueiro, eu sou jogador
   Sou refinado Capoeira pura
 hebrew: |
-  > אני עץ ביריבה טוב
-  > אני ביריבה של ברימבאו טוב
-  > אני קנה סוכר מזן קאיאנה
-  > אני קנה סוכר משדה הקנים
+  אני עץ ביריבה טוב
+  אני ביריבה של ברימבאו טוב
+  אני קנה סוכר מזן קאיאנה
+  אני קנה סוכר משדה הקנים
 
   אני עץ, מתכופף ולא נשבר
   כבר הציתו אש כדי לשרוף אותי
@@ -49,10 +49,10 @@ hebrew: |
   מנדינגיירו, אני שחקן
   אני קפואירה מזוקקת, טהורה
 english: |
-  > I am good biriba wood (berimbau wood)
-  > I am biriba for a good berimbau
-  > I am cane, cana caiana sugarcane
-  > I am cane from the cane field
+  I am good biriba wood (berimbau wood)
+  I am biriba for a good berimbau
+  I am cane, cana caiana sugarcane
+  I am cane from the cane field
 
   I am wood, I bend and I don't break
   They've already set fire to burn me
