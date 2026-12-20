@@ -1,7 +1,7 @@
 const CACHE_NAME = 'capoeira-offline-v2';
 const CACHE_PREFIX = 'capoeira-offline-';
 const OFFLINE_URL = new URL('offline.html', self.registration.scope).href;
-const LOGO_URL = new URL('logo-blue-bg.svg', self.registration.scope).href;
+const LOGO_URL = new URL('berimbao-logo.png', self.registration.scope).href;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

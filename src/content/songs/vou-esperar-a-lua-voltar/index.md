@@ -17,8 +17,7 @@ lyrics: |
   É difícil de encontrar
   Amizade eu guardo no peito
   E da madeira vou fazer meu berimbau
-  Eu vou
-
+ 
   Eee Se Mestre Bimba estivesse aqui
   Pra me ensinar escolher madeira
   Eu entrava agora na mata
@@ -38,11 +37,6 @@ lyrics: |
   E na minguante eu tiro a madeira
   Vou para fazer meu berimbau
   Vou para tocar na capoeira
-
-  Eee Vou esperar a lua voltar
-  Eu quero entrar na mata aê
-  Eu vou tirar madeira boa
-  Pro meu berimbau fazer
 hebrew: |
   > אחכה שהירח ישוב
   > אני רוצה לצאת אל היער
@@ -53,8 +47,7 @@ hebrew: |
   קשה למצוא כזה
   אני שומר את הידידות קרוב לליבי
   ומהעץ אבנה את ה*ברימבאו* שלי
-  כן, כך אעשה
-
+  
   היי, לו היה כאן מסטרה בימבה
   כדי ללמד אותי איך לבחור את העץ
   הייתי יוצא אל היער ממש עכשיו
@@ -74,11 +67,6 @@ hebrew: |
   ובשלב דעיכת הירח, אקצור את העץ
   אשתמש בו כדי לבנות את ה*ברימבאו* שלי
   כדי לנגן בו במעגל ה*קפואירה*
-
-  היי, אחכה שהירח ישוב
-  אני רוצה לצאת אל היער
-  אלך לאסוף עץ משובח
-  כדי לבנות את ה*ברימבאו* שלי
 english: |
   > I will wait for the moon to return
   > I want to head into the woods
@@ -89,8 +77,7 @@ english: |
   It’s hard to find
   I hold friendship close to my heart
   And from this wood, I’ll craft my *berimbau*
-  Yes, I will
-
+ 
   Eee If Mestre Bimba were here
   To teach me how to choose the wood
   I’d head into the forest right now
@@ -110,9 +97,4 @@ english: |
   And in the waning phase, I’ll harvest the wood
   I’ll use it to craft my *berimbau*
   To play it in the *capoeira* circle
-
-  Eee I will wait for the moon to return
-  I want to head into the woods
-  I’m going to gather some fine wood
-  To craft my *berimbau*
 ---
