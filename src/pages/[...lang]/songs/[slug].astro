@@ -9,7 +9,7 @@ import PrintSheet from '../../../components/PrintSheet.astro';
 import YouTube from '../../../components/YouTube.astro';
 import { LANGUAGES, localeParams, localePath, UI, type Locale } from '../../../data/i18n';
 import { TAGS } from '../../../data/tags';
-import { firstLine, hasTranslation, parseLyrics } from '../../../lib/lyrics';
+import { firstLine, hasTranslation, parseLyrics, parseTranslation } from '../../../lib/lyrics';
 import { accent, notesOf, songUrl, sortSongs, translationOf, type Song } from '../../../lib/songs';
 import { getSongImage } from '../../../lib/song-images';
 
@@ -162,7 +162,13 @@ if (socialSource) {
             {hasNotes && (
               <section class="card notes" dir={dir}>
                 <h2>{t.notes}</h2>
-                {notes.map((paragraph) => <p>{paragraph}</p>)}
+                {notes.map((paragraph) => (
+                  <p>
+                    {parseTranslation(paragraph).map((part) =>
+                      part.bold ? <strong>{part.text}</strong> : part.text,
+                    )}
+                  </p>
+                ))}
               </section>
             )}
           </aside>

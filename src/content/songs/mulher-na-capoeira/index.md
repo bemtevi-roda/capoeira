@@ -2,12 +2,12 @@
 creation-time: "2026-12-20T14:21:19.871Z"
 titles: ["Mulher na capoeira","Vem mulher vem pra roda"]
 tags: [sao-bento]
+image: ./cover.jpg
+imageWide: ./wide.jpg
 youtube: lVstUbfm5bY
 lyrics: |
-  > Vem mulher
-  > Vem pra roda vem jogar
-  > Vem mulher
-  > Que a roda vai começar
+  > Vem mulher vem pra roda vem jogar
+  > Vem mulher que a roda vai começar
 
   Antigamente,
   Mulher só acompanhava
@@ -37,10 +37,8 @@ lyrics: |
 
   > Vem jogar
 hebrew: |
-  בואי, אישה,
-  בואי למעגל, בואי לשחק.
-  בואי, אישה,
-  כי המעגל עומד להתחיל.
+  בואי, אישה, בואי למעגל, בואי לשחק.
+  בואי, אישה, כי המעגל עומד להתחיל.
 
   בעבר,
   נשים היו רק מלוות,
@@ -70,10 +68,8 @@ hebrew: |
 
   ~
 english: |
-  Come, woman,
-  come to the circle, come and play.
-  Come, woman,
-  for the circle is about to begin.
+  Come, woman, come to the circle, come and play.
+  Come, woman, for the circle is about to begin.
 
   In the old days,
   women would only accompany,
@@ -103,9 +99,9 @@ english: |
 
   ~
 notesHebrew: |
-  השיר "Mulher na Capoeira" לקוח מפרויקט המוזיקה של ארגון ABADÁ-Capoeira המוקדש לנשים, שחובר על ידי חברות הקבוצה ומבוצע בקולה היפה של Professora Cafeína.
+  השיר הזה לקוח מפרויקט המוזיקה של ארגון ABADÁ-Capoeira המוקדש לנשים, שחובר על ידי חברות הקבוצה ומבוצע בקולה היפה של *Professora Cafeína*.
   זהו קוריגו (Corrido) מעצים הקורא לנשים להיכנס למרכז הרודה וחוגג את מעמדן המוביל כיום ככאלו שמלמדות ומשחקות בכל העולם.
 notesEnglish: |
-  The song "Mulher na Capoeira" comes from a music project by the ABADÁ-Capoeira organization dedicated to women; it was composed by female members of the group and is performed with the beautiful voice of Professora Cafeína.
+  This song comes from a music project by the ABADÁ-Capoeira organization dedicated to women; it was composed by female members of the group and is performed with the beautiful voice of *Professora Cafeína*.
   It is an empowering *corrido* that calls on women to step into the center of the *roda* and celebrates their prominent role today, teaching and playing Capoeira all over the world.
 ---

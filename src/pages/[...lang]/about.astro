@@ -94,7 +94,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
           height="64"
           loading="lazy"
         />
-        {site.credit}<strong class="name-pill">Bem-te-vi</strong>
+        {site.credit}<strong class="name-pill">Bemtevi</strong>
       </p>
     </section>
 
@@ -105,19 +105,28 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
         <p>{t.adminDescription}</p>
         <a class="btn admin-link" href={`${import.meta.env.BASE_URL}new-song/`}>{t.adminAction}</a>
       </div>
-      <p class="admin-last-updated">
-        {t.lastUpdated}: <time datetime={lastUpdated.toISOString()} dir="ltr">
-          {formattedDate}
-          <svg class="last-updated-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <path d="M5 1.5v3M11 1.5v3M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
-          </svg>
-          {formattedTime}
-        </time>
-      </p>
-      <p class="visitor-count">
-        <span data-goatcounter-count data-label={t.visitorCountLabel}>👁 -1 {t.visitorCountLabel} 8.12.26</span>
-      </p>
+      <div class="admin-meta">
+        <p class="admin-last-updated">
+          {t.lastUpdated}: <time datetime={lastUpdated.toISOString()} dir="ltr">
+            {formattedDate}
+            <svg class="last-updated-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M5 1.5v3M11 1.5v3M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            {formattedTime}
+          </time>
+        </p>
+        <p class="visitor-count">
+          <img
+            class="visitor-count-icon"
+            src={`${import.meta.env.BASE_URL}users-view.png`}
+            alt=""
+            width="32"
+            height="31"
+          />
+          <span data-goatcounter-count data-label={t.visitorCountLabel}>-1 {t.visitorCountLabel} 8.12.26</span>
+        </p>
+      </div>
     </section>
 
     <div class="about-actions">
@@ -157,7 +166,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
         const label = countElement.dataset.label;
         if (!label) return;
 
-        countElement.textContent = `👁 ${data.count} ${label} 21.11.26`;
+        countElement.textContent = `${data.count} ${label} 21.11.26`;
       } catch {
         // Keep the fallback count when the public endpoint is unavailable.
       }
@@ -288,7 +297,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   .admin-card {
     display: grid;
     justify-items: start;
-    gap: 10px;
+    gap: 16px;
   }
 
   .admin-card h2 {
@@ -315,6 +324,23 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     margin: 0;
   }
 
+  .visitor-count {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .visitor-count-icon {
+    flex: none;
+    translate: 0 -2px;
+  }
+
+  .admin-meta {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+  }
+
   .last-updated-icon {
     display: inline-block;
     margin-inline: 0.35em;
@@ -323,6 +349,8 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
   .admin-link {
     flex: none;
+    min-height: 36px;
+    padding: 2px 14px;
     background: var(--sky);
   }
 
@@ -398,7 +426,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     justify-content: center;
     gap: 12px;
   }
-
+👁 570 כניסות מאז
   .about-actions .btn {
     min-height: 48px;
     gap: 8px;

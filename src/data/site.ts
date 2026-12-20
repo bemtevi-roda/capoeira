@@ -32,7 +32,7 @@ export const SITE_TEXT = {
     designerThanksOutro: 'שעוזרת בעיצוב האתר ובחירת שירים',
     credit: 'נוצר על ידי:',
     /** Printed at the bottom of every song sheet. */
-    createdBy: 'Created by: Bem-te-vi',
+    createdBy: 'Created by: Bemtevi',
     
   },
   en: {
@@ -51,7 +51,7 @@ export const SITE_TEXT = {
     designerName: 'Cisne',
     designerThanksOutro: 'for helping with the site’s design and song selection',
     credit: 'Created by:',
-    createdBy: 'Created by: Bem-te-vi',
+    createdBy: 'Created by: Bemtevi',
   },
   pt: {
     title: 'Cancioneiro de Capoeira Abadá',
@@ -70,7 +70,7 @@ export const SITE_TEXT = {
     designerThanksOutro: 'pela ajuda com o design do site e a escolha das músicas',
     credit: 'Criado por:',
     /** Printed at the bottom of every song sheet. */
-    createdBy: 'Created by: Bem-te-vi',
+    createdBy: 'Created by: Bemtevi',
   },
 } satisfies Record<Locale, Record<string, string | string[]>>;
 
