@@ -2,6 +2,7 @@
 creation-time: "2026-12-20T14:21:19.871Z"
 titles: ["Mulher na capoeira","Vem mulher vem pra roda"]
 tags: [sao-bento]
+indentation: False
 image: ./cover.jpg
 imageWide: ./wide.jpg
 youtube: lVstUbfm5bY
@@ -99,9 +100,7 @@ english: |
 
   ~
 notesHebrew: |
-  השיר הזה לקוח מפרויקט המוזיקה של ארגון ABADÁ-Capoeira המוקדש לנשים, שחובר על ידי חברות הקבוצה ומבוצע בקולה היפה של *Professora Cafeína*.
-  זהו קוריגו (Corrido) מעצים הקורא לנשים להיכנס למרכז הרודה וחוגג את מעמדן המוביל כיום ככאלו שמלמדות ומשחקות בכל העולם.
+  השיר הזה לקוח מפרויקט מוזיקה של ארגון ABADÁ-Capoeira, המוקדש במיוחד לנשים. הוא חובר על ידי חברות הקבוצה ומבוצע בקולה היפה של *Professora Cafeína*. זהו שיר בסגנון קוריגו (Corrido) הקורא לנשים להיכנס למרכז *הרודה*, ולחגוג את מעמדן המוביל כמלמדות ומשחקות קפואירה בכל העולם.
 notesEnglish: |
-  This song comes from a music project by the ABADÁ-Capoeira organization dedicated to women; it was composed by female members of the group and is performed with the beautiful voice of *Professora Cafeína*.
-  It is an empowering *corrido* that calls on women to step into the center of the *roda* and celebrates their prominent role today, teaching and playing Capoeira all over the world.
+  This song is taken from a music project by the ABADÁ-Capoeira organization, dedicated specifically to women. It is composed by the female members of the group and performed in the beautiful voice of *Professora Cafeína*. It is a Corrigo-style song (Corrido) that calls on women to step into the center of the *Roda*, and celebrate their leading status as teachers and Capoeira players all over the world.
 ---

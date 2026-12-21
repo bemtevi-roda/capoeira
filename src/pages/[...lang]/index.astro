@@ -106,6 +106,10 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
       grid-auto-rows: 1fr;
     }
 
+    .song-grid.search-split-results {
+      grid-auto-rows: auto;
+    }
+
     .song-grid :global(.card-like) {
       inset-block-end: 10px;
       inset-inline-end: 10px;
@@ -115,10 +119,15 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
   .song-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-    gap: clamp(14px, 3vw, 28px) 24px;
+    --song-row-gap: clamp(14px, 3vw, 28px);
+    gap: var(--song-row-gap) 24px;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .song-grid.search-split-results {
+    grid-auto-rows: auto;
   }
 
   .empty {

@@ -99,7 +99,8 @@ const songs = sortSongs((await getCollection('songs')).filter((song) => !song.da
 
   .song-list {
     display: grid;
-    gap: 10px;
+    --song-row-gap: 10px;
+    gap: var(--song-row-gap);
     margin: 0;
     padding: 0;
     list-style: none;

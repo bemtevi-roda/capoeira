@@ -18,6 +18,11 @@ export function initSearch() {
   const input = form.querySelector<HTMLInputElement>('input[type=search]')!;
   const chips = [...form.querySelectorAll<HTMLButtonElement>('[data-tag]')];
   const items = [...list.querySelectorAll<HTMLElement>(':scope > li')];
+  const separator = document.createElement('li');
+  separator.className = 'search-separator';
+  separator.hidden = true;
+  separator.setAttribute('aria-hidden', 'true');
+  list.append(separator);
   const newestItems = sortNewestFirst(items);
   const newestButton = form.querySelector<HTMLButtonElement>('[data-newest]')!;
   const likedButton = form.querySelector<HTMLButtonElement>('[data-liked-filter]')!;
@@ -75,7 +80,7 @@ export function initSearch() {
     const textMatches: HTMLElement[] = [];
     let shown = 0;
 
-    for (const [index, item] of (newest ? newestItems : items).entries()) {
+    for (const item of newest ? newestItems : items) {
       const titles = item.dataset.titles ?? '';
       const text = `${titles} ${item.dataset.text ?? ''}`;
       const itemTags = (item.dataset.tags ?? '').split(' ');
@@ -85,14 +90,32 @@ export function initSearch() {
         (!liked || liked.has(item.dataset.slug!)) &&
         (inTitle || words.every((w) => text.includes(w)));
       item.hidden = !match;
-      if (newest) item.style.order = String(index + (words.length && !inTitle ? items.length : 0));
-      else item.style.order = words.length && !inTitle ? '1' : ''; // title matches first
       if (match) {
         (words.length && !inTitle ? textMatches : titleMatches).push(item);
         shown++;
       }
     }
     visibleItems = [...titleMatches, ...textMatches];
+    const hasBothMatchTypes = titleMatches.length > 0 && textMatches.length > 0;
+    separator.hidden = !hasBothMatchTypes;
+    list.classList.toggle('search-split-results', hasBothMatchTypes);
+    if (newest) {
+      titleMatches.forEach((item, index) => {
+        item.style.order = String(index);
+      });
+      separator.style.order = String(titleMatches.length);
+      textMatches.forEach((item, index) => {
+        item.style.order = String(titleMatches.length + 1 + index);
+      });
+    } else {
+      titleMatches.forEach((item) => {
+        item.style.order = '';
+      });
+      separator.style.order = '1';
+      textMatches.forEach((item) => {
+        item.style.order = '2';
+      });
+    }
 
     if (count) {
       const description = [

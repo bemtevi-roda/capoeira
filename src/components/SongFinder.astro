@@ -14,7 +14,6 @@ const dir = LANGUAGES[locale].dir;
 <div class="finder" dir={dir}>
   <form class="search" role="search" data-search onsubmit="return false">
     <label for="q" class="sr-only">{t.searchLabel}</label>
-    <input id="q" name="q" type="search" placeholder={t.searchPlaceholder} autocomplete="off" />
     <div class="filters">
       <div class="chip-list" role="group" aria-label={t.filterByTag}>
         {
@@ -106,6 +105,7 @@ const dir = LANGUAGES[locale].dir;
         </button>
       </div>
     </div>
+    <input id="q" name="q" type="search" placeholder={t.searchPlaceholder} autocomplete="off" />
   </form>
 
   <p
@@ -137,6 +137,14 @@ const dir = LANGUAGES[locale].dir;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
+  }
+
+  :global(.search-separator) {
+    grid-column: 1 / -1;
+    height: 2px;
+    margin-block: calc(30px - var(--song-row-gap, 10px));
+    background: color-mix(in srgb, var(--line), var(--ink-soft) 55%);
+    list-style: none;
   }
 
   .newest-chip::before,
