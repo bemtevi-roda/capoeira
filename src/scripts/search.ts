@@ -14,15 +14,16 @@ export function initSearch() {
   const form = document.querySelector<HTMLFormElement>('[data-search]');
   const list = document.querySelector<HTMLElement>('[data-songs]');
   if (!form || !list) return;
+  const songList = list;
 
   const input = form.querySelector<HTMLInputElement>('input[type=search]')!;
   const chips = [...form.querySelectorAll<HTMLButtonElement>('[data-tag]')];
-  const items = [...list.querySelectorAll<HTMLElement>(':scope > li')];
+  const items = [...songList.querySelectorAll<HTMLElement>(':scope > li')];
   const separator = document.createElement('li');
   separator.className = 'search-separator';
   separator.hidden = true;
   separator.setAttribute('aria-hidden', 'true');
-  list.append(separator);
+  songList.append(separator);
   const newestItems = sortNewestFirst(items);
   const newestButton = form.querySelector<HTMLButtonElement>('[data-newest]')!;
   const likedButton = form.querySelector<HTMLButtonElement>('[data-liked-filter]')!;
@@ -98,7 +99,7 @@ export function initSearch() {
     visibleItems = [...titleMatches, ...textMatches];
     const hasBothMatchTypes = titleMatches.length > 0 && textMatches.length > 0;
     separator.hidden = !hasBothMatchTypes;
-    list.classList.toggle('search-split-results', hasBothMatchTypes);
+    songList.classList.toggle('search-split-results', hasBothMatchTypes);
     if (newest) {
       titleMatches.forEach((item, index) => {
         item.style.order = String(index);
@@ -176,11 +177,11 @@ export function initSearch() {
     syncViewToggle(new URL(location.href));
   }
 
-  list.addEventListener('click', (event) => {
+  songList.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const link = target.closest<HTMLAnchorElement>('a.song-card, a.song-row');
-    if (!link || !list.contains(link)) return;
+    if (!link || !songList.contains(link)) return;
 
     const query = input.value.trim();
     if (query) {
