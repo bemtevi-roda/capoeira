@@ -77,7 +77,7 @@ english: |
   Whoever has faith in God
   Never falls into a trap
 notesHebrew: |
-  Curio - היא שם של ציפור שיר ברזילאית ידועה, שידועה בשירתה היפה
+  Curio - זה שם של ציפור שיר ברזילאית, שידועה בשירתה היפה
 notesEnglish: |
   Curio - is the name of a well-known Brazilian songbird, noted for its beautiful song
 ---

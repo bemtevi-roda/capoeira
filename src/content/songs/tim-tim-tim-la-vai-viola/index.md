@@ -1,6 +1,6 @@
 ---
 creation-time: "2026-11-12T16:54:45+02:00"
-titles: ["Tim, tim, tim lá vai viola"]
+titles: ["Tim, tim, tim lá vai viola", "Gin gin gin la vai viola"]
 tags: [sao-bento]
 image: ./cover.jpg
 imageWide: ./wide.jpg

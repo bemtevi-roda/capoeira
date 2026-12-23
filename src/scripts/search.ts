@@ -23,6 +23,16 @@ export function initSearch() {
   separator.className = 'search-separator';
   separator.hidden = true;
   separator.setAttribute('aria-hidden', 'true');
+  const picture = document.createElement('picture');
+  const wideImage = document.createElement('source');
+  wideImage.media = '(min-width: 561px)';
+  wideImage.srcset = form.dataset.separatorWideSrc!;
+  picture.append(wideImage);
+  const separatorImage = document.createElement('img');
+  separatorImage.src = form.dataset.separatorSrc!;
+  separatorImage.alt = '';
+  picture.append(separatorImage);
+  separator.append(picture);
   songList.append(separator);
   const newestItems = sortNewestFirst(items);
   const newestButton = form.querySelector<HTMLButtonElement>('[data-newest]')!;
