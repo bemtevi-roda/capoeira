@@ -5,8 +5,15 @@
 export const TAGS = {
   benguela: { label: 'Benguela', color: 'turquoise' },
   'sao-bento': { label: 'São Bento', color: 'coral' },
+  ladainha: { label: 'Ladainha', color: 'paper' },
+  maculele: { label: 'Maculelê', color: 'paper' },
 } as const satisfies Record<string, { label: string; color: string }>;
 
 export type TagId = keyof typeof TAGS;
 
 export const TAG_IDS = Object.keys(TAGS) as [TagId, ...TagId[]];
+export const FILTER_TAG_IDS = ['benguela', 'sao-bento'] as const satisfies readonly TagId[];
+
+export function normalizeTagId(value: string): string {
+  return value.toLowerCase();
+}

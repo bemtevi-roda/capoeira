@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { TAG_IDS } from './data/tags';
+import { normalizeTagId, TAG_IDS } from './data/tags';
 import { alignmentIssues } from './lib/lyrics';
 
 const songs = defineCollection({
@@ -21,7 +21,14 @@ const songs = defineCollection({
         titles: z.array(z.string().min(1)).min(1),
         /** Omit this song from the home-page song list and its filters. */
         hidden: z.boolean().default(false),
-        tags: z.array(z.enum(TAG_IDS)).default([]),
+        tags: z
+          .array(
+            z.preprocess(
+              (value) => (typeof value === 'string' ? normalizeTagId(value) : value),
+              z.enum(TAG_IDS),
+            ),
+          )
+          .default([]),
         /** The song's picture path, resolved at render time so a missing file can use the fallback. */
         image: imagePath,
         /** Crops of `image` for the two card layouts. The song page shows `image` itself. */

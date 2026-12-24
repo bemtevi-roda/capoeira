@@ -2,7 +2,7 @@
 creation-time: "2026-12-03T16:13:59.116Z"
 titles: ["A iuna e Mandingueira","Aqua de beber"]
 hidden: False
-tags: []
+tags: [Ladainha]
 image: ./cover.jpg
 imageTall: ./tall.jpg
 imageAlt: "Mestre Bimba, 1899 - 1974"

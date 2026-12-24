@@ -1,6 +1,6 @@
 ---
 import { LANGUAGES, UI, type Locale } from '../data/i18n';
-import { TAG_IDS, TAGS } from '../data/tags';
+import { FILTER_TAG_IDS, TAGS } from '../data/tags';
 
 interface Props {
   locale: Locale;
@@ -24,7 +24,7 @@ const dir = LANGUAGES[locale].dir;
     <div class="filters">
       <div class="chip-list" role="group" aria-label={t.filterByTag}>
         {
-          TAG_IDS.map((tag) => (
+          FILTER_TAG_IDS.map((tag) => (
             <button
               type="button"
               class="chip tooltip-host"
