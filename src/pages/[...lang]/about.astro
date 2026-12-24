@@ -46,7 +46,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   <div class="about" dir={dir}>
     <header class="card hero">
       <div class="hero-copy">
-        <h1>{site.title}</h1>
+        <h1>{site.aboutTitle}</h1>
         <p class="club">{site.club}</p>
         <p>{site.group}</p>
       </div>
@@ -55,6 +55,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
         alt={locale === 'he' ? 'ציפור בנטווי צהובה' : locale === 'en' ? 'A yellow bem-te-vi bird' : 'Um pássaro bem-te-vi amarelo'}
         width={360}
         class="hero-photo"
+        data-clothesline-bird
         loading="eager"
       />
     </header>
@@ -203,6 +204,12 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     border: 2px solid var(--sand);
     border-radius: var(--radius-sm);
     box-shadow: 3px 3px 0 var(--yellow);
+    cursor: pointer;
+  }
+
+  .hero-photo:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
   }
 
   h1 {

@@ -27,6 +27,8 @@ const ribbons = Array.from({ length: WIDTH / STEP }, (_, i) => ({
   }
 </svg>
 
+<img class="clothes" src={`${import.meta.env.BASE_URL}abada-clothesline.png?v=2`} alt="" aria-hidden="true" />
+
 <style>
   .ribbons {
     width: 100%;
@@ -49,4 +51,37 @@ const ribbons = Array.from({ length: WIDTH / STEP }, (_, i) => ({
       rotate: 4deg;
     }
   }
+
+  .clothes {
+    display: none;
+    width: 100%;
+    height: auto;
+    margin-top: 5px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  :global(body.maculele-decor) .ribbons {
+    display: none;
+  }
+
+  :global(body.maculele-decor) .clothes {
+    display: block;
+  }
+
+  :global(body[data-songs-page='true'].maculele-decor) :global(main) {
+    margin-block-start: -50px;
+  }
+
+  :global(body:not([data-songs-page='true']).maculele-decor) :global(main) {
+    margin-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  @media (max-width: 560px) {
+    :global(body[data-songs-page='true'].maculele-decor) :global(main) {
+      margin-block-start: -30px;
+    }
+  }
+
 </style>

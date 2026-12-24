@@ -93,7 +93,7 @@ const tabs = [
       src="https://gc.zgo.at/count.js"
     ></script>
   </head>
-  <body data-base={base}>
+  <body data-base={base} data-songs-page={path === '' ? 'true' : undefined}>
     <div class="site">
       <a class="skip-link" href="#main">{t.skipLink}</a>
       <header class="site-header">
@@ -136,6 +136,8 @@ const tabs = [
     <script>
       import '../scripts/language-preference';
       import '../scripts/song-view-preference';
+      import { initClotheslineDecor } from '../scripts/clothesline-decor';
+      initClotheslineDecor();
 
       const base = document.body.dataset.base;
       if ('serviceWorker' in navigator && base) {

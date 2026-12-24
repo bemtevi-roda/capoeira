@@ -17,6 +17,7 @@ export const SITE = {
 export const SITE_TEXT = {
   he: {
     title: 'קובץ שירי קפואירה אבאדה',
+    aboutTitle: 'ספר שירי קפואירה',
     shortTitle: 'שירי קפואירה',
     description: 'שירי קפואירה בפורטוגזית, עם תרגום לעברית ואנגלית, ביצועים מיוטיוב ודף להדפסה.',
     club: 'מועדון פרדס חנה, פרופסורה ארפה',
@@ -37,6 +38,7 @@ export const SITE_TEXT = {
   },
   en: {
     title: 'Abadá Capoeira Songbook',
+    aboutTitle: 'Capoeira Songbook',
     shortTitle: 'Capoeira Songs',
     description: 'Capoeira songs in Portuguese, with English and Hebrew translations, YouTube performances and printable lyrics page.',
     club: 'Pardes Hanna club, Professora Arpa',
@@ -55,6 +57,7 @@ export const SITE_TEXT = {
   },
   pt: {
     title: 'Cancioneiro de Capoeira Abadá',
+    aboutTitle: 'Cancioneiro de Capoeira',
     shortTitle: 'Cantigas de Capoeira',
     description: 'Cantigas de capoeira em português, com traduções para inglês e hebraico, apresentações no YouTube e páginas para impressão.',
     club: 'Clube de Pardes Hanna, Professora Arpa',

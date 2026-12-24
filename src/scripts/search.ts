@@ -78,6 +78,7 @@ export function initSearch() {
       host.addEventListener('mouseleave', resetTooltip);
       host.addEventListener('focusin', showTooltipTemporarily);
       host.addEventListener('focusout', resetTooltip);
+      host.addEventListener('click', showTooltipTemporarily);
     }
   }
 
