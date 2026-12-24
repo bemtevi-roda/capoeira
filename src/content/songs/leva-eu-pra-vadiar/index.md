@@ -38,7 +38,7 @@ lyrics: |
   Mas eu dei a volta por cima
   No jogo da Capoeira
 
-  Minha vida foi difícil
+  Minha vida não foi fácil
   Nada foi de brincadeira
   Mas hoje viajo pelo mundo
   É jogando Capoeira
@@ -73,7 +73,7 @@ hebrew: |
   אך הצלחתי להתעלות מעל לכל זה
   בתוך משחק ה*קפואירה*
 
-  חיי היו קשים
+  חיי לא היו קלים
   זה מעולם לא היה משחק ילדים בלבד
   אך כיום, אני מסתובב ברחבי העולם
   הכל בזכות ה*קפואירה*
@@ -108,7 +108,7 @@ english: |
   But I’ve managed to rise above it all
   Within the game of *Capoeira*
 
-  My life has been difficult
+  My life has not been eazy
   It was never just child’s play
   But today, I travel the world
   All because I play *Capoeira*

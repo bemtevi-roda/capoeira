@@ -3,6 +3,7 @@ creation-time: "2026-12-24T09:45:07.741Z"
 titles: ["Vamos vadiar ioio","Quando o berimbau chamar"]
 tags: [benguela]
 image: ./cover.jpg
+imageTall: ./tall.jpg
 imageAlt: "Quando o berimbau chamar"
 imageAltEn: "Quando o berimbau chamar"
 youtube: cSLtYg5VdeE
