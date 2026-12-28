@@ -1,5 +1,8 @@
 import { fold, foldedMatchRanges } from '../lib/text';
 
+const HIGHLIGHT_VISIBLE_MS = 15_000;
+const HIGHLIGHT_FADE_MS = 15_000;
+
 function clearMarks(root: HTMLElement): void {
   for (const mark of [...root.querySelectorAll('mark[data-search-mark]')]) {
     mark.replaceWith(...mark.childNodes);
@@ -41,12 +44,42 @@ export function initSearchHighlight(): void {
   const roots = [...document.querySelectorAll<HTMLElement>('[data-lyrics]')];
   if (roots.length === 0) return;
 
+  let startFadeTimer: number | undefined;
+  let clearMarksTimer: number | undefined;
+
   const apply = () => {
+    window.clearTimeout(startFadeTimer);
+    window.clearTimeout(clearMarksTimer);
+
     const query = new URL(location.href).searchParams.get('q')?.trim() ?? '';
     const words = fold(query).split(' ').filter(Boolean);
     for (const root of roots) {
       highlightRoot(root, words);
     }
+
+    if (words.length === 0) return;
+
+    startFadeTimer = window.setTimeout(() => {
+      for (const root of roots) {
+        for (const mark of root.querySelectorAll<HTMLElement>('mark[data-search-mark]')) {
+          const backgroundColor = getComputedStyle(mark).backgroundColor;
+          mark.animate(
+            [{ backgroundColor }, { backgroundColor: 'transparent' }],
+            {
+              duration: HIGHLIGHT_FADE_MS,
+              easing: 'linear',
+              fill: 'forwards',
+            },
+          );
+        }
+      }
+
+      clearMarksTimer = window.setTimeout(() => {
+        for (const root of roots) {
+          clearMarks(root);
+        }
+      }, HIGHLIGHT_FADE_MS);
+    }, HIGHLIGHT_VISIBLE_MS);
   };
 
   apply();

@@ -81,7 +81,11 @@ function setNeighbor(
   const link = existing ?? document.createElement('a');
   link.className = 'chip';
   link.rel = rel;
-  link.href = song.href;
+  const href = new URL(song.href, location.href);
+  const query = new URL(location.href).searchParams.get('q')?.trim();
+  if (query) href.searchParams.set('q', query);
+  else href.searchParams.delete('q');
+  link.href = `${href.pathname}${href.search}${href.hash}`;
 
   const title = document.createElement('span');
   title.className = 'pt-text';

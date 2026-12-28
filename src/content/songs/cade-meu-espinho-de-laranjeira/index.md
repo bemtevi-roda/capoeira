@@ -1,7 +1,7 @@
 ---
 creation-time: "2026-12-28T20:35:23.359Z"
 titles: ["Cadê meu espinho de laranjeira"]
-tags: [sao-bento]
+tags: [benguela]
 image: ./cover.jpg
 imageAlt: "Cadê meu espinho de laranjeira"
 imageAltEn: "Cadê meu espinho de laranjeira"

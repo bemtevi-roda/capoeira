@@ -4,6 +4,7 @@ import bemtevi from '../assets/bemtevi.jpg';
 import benguelaSymbol from '../assets/benguela-symbol.png';
 import pandeiro from '../assets/pandeiro-no-bg.png';
 import saoBentoSymbol from '../assets/sao-bento-symbol.png';
+import trebleClef from '../assets/treble-clef.png';
 import { LANGUAGES, localePath, UI, type Locale } from '../data/i18n';
 
 interface Props {
@@ -66,6 +67,22 @@ const t = UI[locale].home;
         </span>
         {t.saoBentoPlaylist}
       </a>
+      <a
+        class="btn playlist-treble-clef"
+        href="https://youtube.com/playlist?list=PLd0mBjDW1kHA&si=cSm5PJIb8lHwGjln"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="end-action-icon playlist-icon" aria-hidden="true">
+          <Image
+            src={trebleClef}
+            alt=""
+            width={18}
+            class="playlist-symbol treble-clef-symbol"
+          />
+        </span>
+        {t.musicPlaylist}
+      </a>
     </div>
   </div>
   <Image src={pandeiro} alt="" width={430} class="end-art" loading="lazy" />
@@ -126,6 +143,14 @@ const t = UI[locale].home;
     background: var(--coral);
   }
 
+  .playlist-treble-clef {
+    background: repeating-linear-gradient(
+      45deg,
+      var(--turquoise) 0 20px,
+      var(--coral) 20px 40px
+    );
+  }
+
   .end-action-icon {
     flex: none;
     width: 28px;
@@ -167,8 +192,14 @@ const t = UI[locale].home;
   .sao-bento-symbol {
     width: 15px;
     height: 18px;
-    translate: 1px 0;
+    translate: -1px 0;
     object-fit: fill;
+  }
+
+  .treble-clef-symbol {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
   }
 
   .end-art {

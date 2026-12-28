@@ -69,6 +69,7 @@ const he = {
     playlistHint: 'להאזנה לכל השירים, בחרו פלייליסט:',
     benguelaPlaylist: 'פלייליסט בנגלה',
     saoBentoPlaylist: 'פלייליסט סאו בנטו',
+    musicPlaylist: 'פלייליסט שירים מעורב',
   },
   like: {
     add: 'הוספה למועדפים',
@@ -224,6 +225,7 @@ const en: typeof he = {
     playlistHint: 'To listen to all the songs, choose a playlist:',
     benguelaPlaylist: 'Benguela playlist',
     saoBentoPlaylist: 'São Bento playlist',
+    musicPlaylist: 'Mixed songs playlist',
   },
   like: {
     add: 'Add to favorites',
@@ -380,6 +382,7 @@ const pt: typeof he = {
     playlistHint: 'Para ouvir todas as cantigas, escolha uma playlist:',
     benguelaPlaylist: 'Playlist de Benguela',
     saoBentoPlaylist: 'Playlist de São Bento',
+    musicPlaylist: 'Playlist de cantigas variadas',
   },
   like: {
     add: 'Adicionar às favoritas',
