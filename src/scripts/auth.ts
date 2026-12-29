@@ -1,11 +1,12 @@
 /** The GitHub token used by the "Add a song" pages: where it's kept, and how it's checked. */
 import { SITE } from '../data/site';
+import { localePath } from '../data/i18n';
 import { gitHub, GitHubError } from './github';
 
 const TOKEN_KEY = 'githubToken';
 
 export const FORM_URL = `${import.meta.env.BASE_URL}new-song/`;
-export const CONNECT_URL = `${import.meta.env.BASE_URL}new-song/connect/`;
+export const CONNECT_URL = localePath('en', 'new-song/connect/');
 
 /** sessionStorage by default (gone when the tab closes); localStorage when "remember" is ticked. */
 export const tokenStore = {

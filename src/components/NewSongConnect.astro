@@ -1,0 +1,326 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import atabaque from '../assets/atabaque.jpg';
+import bemtevi from '../assets/bemtevi.jpg';
+import BerimbauArt from './BerimbauArt.astro';
+import { LANGUAGES, localePath, type Locale } from '../data/i18n';
+import '../styles/forms.css';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dir = LANGUAGES[locale].dir;
+const COPY = {
+  he: {
+    title: 'התחברות ל-GitHub',
+    heading: 'הוספת שיר',
+    accessHeading: 'רק גרדואדוס יכולים להוסיף שירים (-:',
+    tokenInfo: 'כדי לערוך שיר קיים או להוסיף שיר חדש, צריך TOKEN — מפתח גישה אישי.',
+    requestAccess: 'אם אין לכם TOKEN, פנו למנהל האתר כדי לבקש גישה.',
+    contactMessage: 'בכל מקרה, תמיד אפשר לשלוח הודעה דרך לשונית צור קשר.',
+    contactLabel: 'מעבר לדף צור קשר',
+    contactTitle: 'צור קשר',
+    pasteToken: 'הדביקו כאן את מפתח הגישה שלכם ל-GitHub',
+    token: 'מפתח גישה:',
+    connect: 'התחברות',
+    remember: 'לזכור את המפתח במכשיר הזה',
+    tokenNote: 'המפתח נשאר בדפדפן הזה ונשלח רק ל-GitHub.',
+    backSongs: 'חזרה לשירים',
+    backAbout: 'חזרה לאודות',
+  },
+  en: {
+    title: 'Connect to GitHub',
+    heading: 'Add a song',
+    accessHeading: 'Only Graduados can add songs (-:',
+    tokenInfo: 'To edit an existing song or add a new one, you need a TOKEN - a personal access key.',
+    requestAccess: 'If you don’t have a TOKEN, please contact the site administrator to request access.',
+    contactMessage: 'In any case, you can always feel free to send a message through the Contact us tab.',
+    contactLabel: 'Go to the contact page',
+    contactTitle: 'Contact',
+    pasteToken: 'Paste your GitHub token here',
+    token: 'Token:',
+    connect: 'Connect',
+    remember: 'Remember the token on this device',
+    tokenNote: 'The token stays in this browser and is only ever sent to GitHub.',
+    backSongs: 'Back to Songs',
+    backAbout: 'Back to About',
+  },
+  pt: {
+    title: 'Conectar ao GitHub',
+    heading: 'Adicionar uma cantiga',
+    accessHeading: 'Apenas Graduados podem adicionar cantigas (-:',
+    tokenInfo: 'Para editar uma cantiga existente ou adicionar uma nova, você precisa de um TOKEN — uma chave de acesso pessoal.',
+    requestAccess: 'Se você não tem um TOKEN, entre em contato com o administrador do site para solicitar acesso.',
+    contactMessage: 'De qualquer forma, você sempre pode enviar uma mensagem pela aba Contato.',
+    contactLabel: 'Ir para a página de contato',
+    contactTitle: 'Contato',
+    pasteToken: 'Cole seu token do GitHub aqui',
+    token: 'Token:',
+    connect: 'Conectar',
+    remember: 'Lembrar o token neste dispositivo',
+    tokenNote: 'O token fica neste navegador e só é enviado ao GitHub.',
+    backSongs: 'Voltar para as cantigas',
+    backAbout: 'Voltar para Sobre',
+  },
+} satisfies Record<Locale, Record<string, string>>;
+const t = COPY[locale];
+---
+
+<Base locale={locale} path="new-song/connect/" title={t.title} description={t.title} noindex>
+  <div class:list={['form-page', 'narrow', { 'connect-he': locale === 'he' }]}>
+    <header class="intro">
+      <h1 class="section-title" dir={dir}>
+        <img
+          class="heading-berimbau"
+          src={`${import.meta.env.BASE_URL}berimbao-logo.png`}
+          alt=""
+          aria-hidden="true"
+          width="53"
+          height="53"
+        />
+        {t.heading}
+      </h1>
+      <div class:list={['intro-with-art', { 'hebrew-layout': locale === 'he' }]}>
+        <div class="intro-copy">
+          <aside class="access-note" aria-labelledby="access-title" dir={dir}>
+            <br /><br />
+            <h2 id="access-title">{t.accessHeading}</h2>
+            <p>{t.tokenInfo}</p>
+            <p>{t.requestAccess}</p>
+            <p>
+              {t.contactMessage}{' '}
+              <a
+                class="contact-link"
+                href={localePath(locale, 'contact/')}
+                aria-label={t.contactLabel}
+                title={t.contactTitle}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 5h18v14H3V5Zm2 2v.3l7 5.2 7-5.2V7H5Zm14 10V9.7l-7 5.2-7-5.2V17h14Z" fill="currentColor" />
+                </svg>
+              </a>
+            </p>
+            <br /><br />
+          </aside>
+        </div>
+        <Image src={atabaque} alt={locale === 'he' ? 'אטבאקה' : locale === 'pt' ? 'Atabaque' : 'Atabaque drum'} width={214} class="intro-art" loading="eager" />
+      </div>
+    </header>
+
+    <div class="steps">
+      <form class="card step" aria-labelledby="paste" data-connect-form novalidate>
+        <h2 id="paste" dir={dir}>{t.pasteToken}</h2>
+        <div class="row">
+          <div class="field grow">
+            <label for="token" dir={dir}>{t.token}</label>
+            <input
+              id="token"
+              name="token"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="github_pat_…"
+              required
+            />
+          </div>
+          <button type="submit" class="btn">{t.connect}</button>
+        </div>
+        <label class="check" dir={dir}><input type="checkbox" name="remember" /> {t.remember}</label>
+        <p class="fine" dir={dir}>{t.tokenNote}</p>
+        <div class="outcome">
+          <div class="broken-art" data-broken hidden><BerimbauArt broken /></div>
+          <p class="status" data-status role="status"></p>
+        </div>
+      </form>
+    </div>
+
+    <div class="page-actions">
+      <a class="btn" href={localePath(locale)}>
+        <Image src={bemtevi} alt="" width={36} class="bird-action-icon" loading="lazy" />
+        {t.backSongs}
+      </a>
+      <a class="btn" href={localePath(locale, 'about/')}>{t.backAbout}</a>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { initConnect } from '../scripts/connect';
+  initConnect();
+</script>
+
+<style>
+  .intro-with-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'copy art';
+    align-items: center;
+    gap: clamp(16px, 4vw, 32px);
+  }
+
+  .intro-with-art.hebrew-layout {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'art copy';
+  }
+
+  .intro-copy {
+    grid-area: copy;
+    min-width: 0;
+  }
+
+  .intro-art {
+    grid-area: art;
+  }
+
+  .connect-he .section-title {
+    display: block;
+    text-align: right;
+  }
+
+  .heading-berimbau {
+    display: inline-block;
+    width: 53px;
+    height: 53px;
+    margin-inline-end: 0.4em;
+    vertical-align: middle;
+  }
+
+  .connect-he .row {
+    flex-direction: row-reverse;
+  }
+
+  .connect-he .step > h2 {
+    display: block;
+    text-align: right;
+  }
+
+  .intro-copy h2 {
+    margin-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+  }
+
+  .access-note {
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--yellow) 25%, var(--paper));
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .access-note p {
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .access-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-inline-start: 0.35em;
+    color: var(--ink);
+    vertical-align: middle;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 2px 2px 0 var(--ink);
+    transition:
+      translate 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+
+  .contact-link:hover,
+  .contact-link:active {
+    translate: -1px -1px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .contact-link svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .intro-art {
+    display: block;
+    width: clamp(124px, 23vw, 177px);
+    height: auto;
+    padding: 6px;
+    background: var(--paper);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .steps {
+    display: grid;
+    gap: 28px;
+  }
+
+  .page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .page-actions .btn {
+    min-height: 48px;
+    gap: 8px;
+  }
+
+  .outcome {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .outcome .status {
+    flex: 1;
+    margin: 0;
+  }
+
+  .broken-art {
+    flex: none;
+    width: 96px;
+    border: var(--border);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .broken-art[hidden] {
+    display: none;
+  }
+
+  .broken-art :global(.berimbau-art) {
+    aspect-ratio: 1;
+  }
+
+  @media (max-width: 420px) {
+    .intro-with-art {
+      grid-template-columns: minmax(0, 1fr) 124px;
+      gap: 12px;
+    }
+
+    .intro-with-art.hebrew-layout {
+      grid-template-columns: 124px minmax(0, 1fr);
+    }
+
+    .intro-art {
+      width: 124px;
+    }
+  }
+</style>

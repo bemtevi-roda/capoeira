@@ -7,6 +7,7 @@ import { handleLyricsPaste } from './paste-lyrics';
 
 const DRAFT_KEY = 'newSongDraft';
 const MAX_IMAGE_SIDE = 1600;
+const UNSENT_CHANGES_MESSAGE = 'You have unsent changes. Are you sure you want to leave without submitting?';
 
 interface PageData {
   slugs: string[];
@@ -146,6 +147,7 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
   let slugTouched = false;
   let picture: { base64: string; url: string } | undefined;
   let originalSong: SongInput | undefined;
+  let hasUnsubmittedChanges = false;
 
   const setStatus = (node: HTMLElement, text: string, tone: 'info' | 'ok' | 'error' = 'info') => {
     node.textContent = text;
@@ -408,6 +410,42 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
     'notesEnglish',
   ] as const;
 
+  window.addEventListener('beforeunload', (event) => {
+    if (!hasUnsubmittedChanges) return;
+    event.preventDefault();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (
+      !hasUnsubmittedChanges ||
+      !(event.target instanceof Element) ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+
+    const destination = new URL(link.href, location.href);
+    if (
+      destination.origin === location.origin &&
+      destination.pathname === location.pathname &&
+      destination.search === location.search
+    ) {
+      return;
+    }
+
+    if (!window.confirm(UNSENT_CHANGES_MESSAGE)) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    hasUnsubmittedChanges = false;
+  }, true);
+
   function saveDraft() {
     const draft: Record<string, unknown> = { slugTouched, tags: selectedTags() };
     for (const name of DRAFT_FIELDS) draft[name] = field(name).value;
@@ -421,6 +459,9 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
     draft.hebrew ??= draft.translation;
     draft.notesHebrew ??= draft.notes;
     draft.notesEnglish ??= draft.notesEn;
+    hasUnsubmittedChanges =
+      DRAFT_FIELDS.some((name) => typeof draft[name] === 'string' && draft[name] !== '') ||
+      (Array.isArray(draft.tags) && draft.tags.length > 0);
     for (const name of DRAFT_FIELDS) if (typeof draft[name] === 'string') field(name).value = draft[name];
     slugTouched = Boolean(draft.slugTouched);
     for (const input of form.querySelectorAll<HTMLInputElement>('input[name=tags]')) {
@@ -436,12 +477,16 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
 
   let saveTimer: number | undefined;
   form.addEventListener('input', (e) => {
+    hasUnsubmittedChanges = true;
     if (e.target === el.slug) slugTouched = el.slug.value.trim() !== '';
     refresh();
     clearTimeout(saveTimer);
     saveTimer = window.setTimeout(saveDraft, 300);
   });
-  form.addEventListener('change', saveDraft);
+  form.addEventListener('change', () => {
+    hasUnsubmittedChanges = true;
+    saveDraft();
+  });
 
   // ---- send ----
   function problems(): string[] {
@@ -467,6 +512,11 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
     );
     el.problems.hidden = list.length === 0;
     if (list.length) return;
+
+    if (mode === 'add' && selectedTags().length === 0 &&
+      !window.confirm("You didn't specify a tag. Are you sure you want to add this song without one?")) {
+      return;
+    }
 
     const slug = el.slug.value.trim();
     const title = el.title.value.trim();
@@ -547,6 +597,7 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
       el.send.hidden = true;
       el.done.hidden = false;
       draftStore.remove();
+      hasUnsubmittedChanges = false;
     } catch (error) {
       if (isTokenProblem(error) && !(error instanceof Error && error.name === 'NoWriteAccess')) {
         setStatus(el.submitStatus, `${explain(error)} Your draft is saved; connect again and send it.`, 'error');
@@ -571,6 +622,7 @@ function setUpForm(form: HTMLFormElement, session: Session, data: PageData) {
     el.done.hidden = true;
     setStatus(el.submitStatus, '');
     draftStore.remove();
+    hasUnsubmittedChanges = false;
     refresh();
     window.scrollTo({ top: 0 });
   });

@@ -32,12 +32,6 @@ const formattedDate = dateParts
   .filter(({ type }) => type === 'day' || type === 'month' || type === 'year')
   .map(({ value }) => value)
   .join('.');
-const formattedTime = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-  timeZone: 'Asia/Jerusalem',
-}).format(lastUpdated);
 const Welcome = locale === 'he' ? WelcomeHe : locale === 'en' ? WelcomeEn : WelcomePt;
 const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 ---
@@ -102,19 +96,22 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     <section class="card admin-card" aria-labelledby="admin-title">
       <h2 id="admin-title">{t.adminTitle}</h2>
       <p>{t.adminRecruitment}</p>
-      <div class:list={['admin-row', { 'admin-row-pt': locale === 'pt' }]}>
-        <p>{t.adminDescription}</p>
-        <a class="btn admin-link" href={`${import.meta.env.BASE_URL}new-song/`}>{t.adminAction}</a>
-      </div>
       <div class="admin-meta">
         <p class="admin-last-updated">
+          <svg class="last-updated-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="7" y="13" width="50" height="44" rx="8" fill="#343e4c" />
+            <rect x="12" y="24" width="40" height="28" fill="#fff" />
+            <rect x="15" y="6" width="9" height="19" rx="5" fill="#343e4c" stroke="#fff" stroke-width="2" />
+            <rect x="40" y="6" width="9" height="19" rx="5" fill="#343e4c" stroke="#fff" stroke-width="2" />
+            <rect x="18" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
+            <rect x="29" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
+            <rect x="40" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
+            <rect x="18" y="39" width="6" height="6" rx="1.5" fill="#343e4c" />
+            <rect x="29" y="39" width="6" height="6" rx="1.5" fill="#343e4c" />
+            <path d="m34 42 8 8 19-21" fill="none" stroke="#2fb37b" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" />
+          </svg>
           {t.lastUpdated}: <time datetime={lastUpdated.toISOString()} dir="ltr">
             {formattedDate}
-            <svg class="last-updated-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <path d="M5 1.5v3M11 1.5v3M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5" />
-            </svg>
-            {formattedTime}
           </time>
         </p>
         <p class="visitor-count">
@@ -127,6 +124,19 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
           />
           <span data-goatcounter-count data-label={t.visitorCountLabel}>-1 {t.visitorCountLabel} 8.12.26</span>
         </p>
+      </div>
+      <div class="admin-row">
+        <p class="admin-description">
+          <img
+            class="admin-description-icon"
+            src={`${import.meta.env.BASE_URL}edit-icon.png`}
+            alt=""
+            width="137"
+            height="106"
+          />
+          {t.adminDescription}
+        </p>
+        <a class="btn admin-link" href={`${import.meta.env.BASE_URL}new-song/`}>{t.adminAction}</a>
       </div>
     </section>
 
@@ -302,9 +312,10 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   }
 
   .admin-card {
+    --admin-row-gap: 16px;
     display: grid;
     justify-items: start;
-    gap: 16px;
+    gap: var(--admin-row-gap);
   }
 
   .admin-card h2 {
@@ -316,12 +327,27 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 1ch;
+    column-gap: 1ch;
+    row-gap: var(--admin-row-gap);
     width: 100%;
   }
 
+  .admin-description {
+    position: relative;
+    padding-inline-start: calc(1.848em + 0.4em);
+  }
+
+  .admin-description-icon {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.8em;
+    transform: translateY(-50%);
+    width: 1.848em;
+    height: auto;
+  }
+
   @media (max-width: 640px) {
-    .admin-row-pt {
+    .admin-row {
       flex-direction: column;
       align-items: flex-start;
     }
@@ -332,26 +358,38 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   }
 
   .visitor-count {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
+    position: relative;
+    padding-inline-start: calc(32px + 0.4em);
   }
 
   .visitor-count-icon {
-    flex: none;
-    translate: 0 -2px;
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.8em - 2px);
+    transform: translateY(-50%);
   }
 
   .admin-meta {
     display: grid;
-    gap: 16px;
+    gap: var(--admin-row-gap);
     width: 100%;
   }
 
+  .admin-last-updated {
+    position: relative;
+    padding-inline-start: calc(2.1384em + 0.2em);
+  }
+
   .last-updated-icon {
-    display: inline-block;
-    margin-inline: 0.35em;
-    vertical-align: -0.15em;
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(0.8em - 2px);
+    transform: translateY(-50%);
+    display: block;
+    width: 2.1384em;
+    height: 1.62em;
+    scale: 1.1 1;
+    transform-origin: left center;
   }
 
   .admin-link {
