@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import bemtevi from '../../assets/bemtevi.jpg';
 import pandeiro from '../../assets/pandeiro.jpg';
+import PlaylistLinks from '../../components/PlaylistLinks.astro';
 import { Content as WelcomeHe } from '../../content/welcome/he.md';
 import { Content as WelcomeEn } from '../../content/welcome/en.md';
 import { Content as WelcomePt } from '../../content/welcome/pt.md';
@@ -32,6 +33,12 @@ const formattedDate = dateParts
   .filter(({ type }) => type === 'day' || type === 'month' || type === 'year')
   .map(({ value }) => value)
   .join('.');
+const formattedTime = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+  timeZone: 'Asia/Jerusalem',
+}).format(lastUpdated);
 const Welcome = locale === 'he' ? WelcomeHe : locale === 'en' ? WelcomeEn : WelcomePt;
 const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 ---
@@ -56,6 +63,23 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
     <section class="card letter" style={`--pandeiro-icon: url('${pandeiro.src}')`}>
       <Welcome />
+      <div class="about-playlists">
+        <PlaylistLinks locale={locale} />
+      </div>
+      <p>
+        {t.contactIntro}
+        <a
+          class="contact-link"
+          href={localePath(locale, 'contact/')}
+          aria-label={UI[locale].contact.title}
+          title={UI[locale].contact.title}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h18v14H3V5Zm2 2v.3l7 5.2 7-5.2V7H5Zm14 10V9.7l-7 5.2-7-5.2V17h14Z" fill="currentColor"/>
+          </svg>
+        </a>
+      </p>
+      <p><strong>{t.signoff}</strong></p>
       <p class="cheer" lang="pt-BR" dir="ltr">{SITE.cheer}</p>
     </section>
 
@@ -98,21 +122,38 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
       <p>{t.adminRecruitment}</p>
       <div class="admin-meta">
         <p class="admin-last-updated">
-          <svg class="last-updated-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="7" y="13" width="50" height="44" rx="8" fill="#343e4c" />
-            <rect x="12" y="24" width="40" height="28" fill="#fff" />
-            <rect x="15" y="6" width="9" height="19" rx="5" fill="#343e4c" stroke="#fff" stroke-width="2" />
-            <rect x="40" y="6" width="9" height="19" rx="5" fill="#343e4c" stroke="#fff" stroke-width="2" />
-            <rect x="18" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
-            <rect x="29" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
-            <rect x="40" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
-            <rect x="18" y="39" width="6" height="6" rx="1.5" fill="#343e4c" />
-            <rect x="29" y="39" width="6" height="6" rx="1.5" fill="#343e4c" />
-            <path d="m34 42 8 8 19-21" fill="none" stroke="#2fb37b" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" />
-          </svg>
+          <button
+            class="last-updated-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-label={t.showUpdateTime}
+            data-show-label={t.showUpdateTime}
+            data-hide-label={t.hideUpdateTime}
+            data-update-time-toggle
+          >
+            <svg class="last-updated-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="7" y="13" width="50" height="44" rx="8" fill="#343e4c" />
+              <rect x="12" y="24" width="40" height="28" fill="#fff" />
+              <rect x="15" y="6" width="9" height="19" rx="5" fill="#343e4c" stroke="#fff" stroke-width="2" />
+              <rect x="40" y="6" width="9" height="19" rx="5" fill="#343e4c" stroke="#fff" stroke-width="2" />
+              <rect x="18" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
+              <rect x="29" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
+              <rect x="40" y="29" width="6" height="6" rx="1.5" fill="#343e4c" />
+              <rect x="18" y="39" width="6" height="6" rx="1.5" fill="#343e4c" />
+              <rect x="29" y="39" width="6" height="6" rx="1.5" fill="#343e4c" />
+              <path d="m34 42 8 8 19-21" fill="none" stroke="#2fb37b" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </button>
           {t.lastUpdated}: <time datetime={lastUpdated.toISOString()} dir="ltr">
             {formattedDate}
           </time>
+          <span class="update-time" data-update-time dir={dir} hidden>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <path d="M8 4.5V8l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <time datetime={lastUpdated.toISOString()} dir="ltr">{formattedTime}</time>
+          </span>
         </p>
         <p class="visitor-count">
           <img
@@ -161,6 +202,21 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 </Base>
 
 <script>
+  const updateTimeToggle = document.querySelector<HTMLButtonElement>('[data-update-time-toggle]');
+  const updateTimeElement = document.querySelector<HTMLElement>('[data-update-time]');
+
+  updateTimeToggle?.addEventListener('click', () => {
+    if (!updateTimeElement) return;
+
+    const isExpanded = updateTimeToggle.getAttribute('aria-expanded') === 'true';
+    updateTimeToggle.setAttribute('aria-expanded', String(!isExpanded));
+    updateTimeToggle.setAttribute(
+      'aria-label',
+      isExpanded ? updateTimeToggle.dataset.showLabel ?? '' : updateTimeToggle.dataset.hideLabel ?? '',
+    );
+    updateTimeElement.hidden = isExpanded;
+  });
+
   const countElement = document.querySelector<HTMLElement>('[data-goatcounter-count]');
 
   if (countElement) {
@@ -265,6 +321,10 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
 
   .letter :global(p) {
     margin: 0 0 0.8em;
+  }
+
+  .about-playlists {
+    margin-block-end: 0.8em;
   }
 
   .letter :global(.contact-link) {
@@ -380,7 +440,7 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     padding-inline-start: calc(2.1384em + 0.2em);
   }
 
-  .last-updated-icon {
+  .last-updated-toggle {
     position: absolute;
     inset-inline-start: 0;
     top: calc(0.8em - 2px);
@@ -388,8 +448,36 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
     display: block;
     width: 2.1384em;
     height: 1.62em;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
     scale: 1.1 1;
     transform-origin: left center;
+  }
+
+  .last-updated-toggle:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  .last-updated-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .update-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    margin-inline-start: 0.4em;
+    vertical-align: -0.15em;
+    white-space: nowrap;
+  }
+
+  .update-time[hidden] {
+    display: none;
   }
 
   .admin-link {
@@ -466,9 +554,10 @@ const NAME_COLORS = ['coral', 'turquoise', 'orange', 'pink', 'lime', 'sky'];
   }
 
   .about-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
     gap: 12px;
   }
 👁 570 כניסות מאז
