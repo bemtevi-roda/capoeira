@@ -98,7 +98,7 @@ english: |
   ~
   ~
 notesHebrew: |
-  לעבדים בקנה הסוכר, לא היתה חמאה
+  לעבדים בשדות קנה הסוכר לא הייתה חמאה – היא משמשת כאן מטאפורה למותרות שלא היו בהשג ידם.
 notesEnglish: |
-  The slaves in the sugarcane fields had no butter.
+  Enslaved people in the sugar cane fields had no butter – it serves here as a metaphor for luxuries that were beyond their reach.
 ---

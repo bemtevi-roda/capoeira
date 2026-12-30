@@ -29,7 +29,7 @@ english: |
   I grab the berimbau
   I am the singer
 notesHebrew: |
-  Author: Pretinho Rocha
+  מילים ולחן: Mestrando Pretinho Rocha
 notesEnglish: |
-  Author: Pretinho Rocha
+  Author: Mestrando Pretinho Rocha
 ---

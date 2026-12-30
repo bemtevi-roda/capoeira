@@ -1,7 +1,7 @@
 import { fold, foldedMatchRanges } from '../lib/text';
 
-const HIGHLIGHT_VISIBLE_MS = 15_000;
-const HIGHLIGHT_FADE_MS = 15_000;
+const HIGHLIGHT_VISIBLE_MS = 10_000;
+const HIGHLIGHT_FADE_MS = 10_000;
 
 function clearMarks(root: HTMLElement): void {
   for (const mark of [...root.querySelectorAll('mark[data-search-mark]')]) {

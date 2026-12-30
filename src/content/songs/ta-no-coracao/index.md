@@ -68,7 +68,7 @@ english: |
   It’s serious, yet it’s also playful
   If I didn’t please you, forgive me—I am capoeira
 notesHebrew: |
-  Autor: Bem te Vi (הבן של Mestrando Pretinho)
+  מילים ולחן: Bemtevi (הבן של Mestrando Pretinho)
 notesEnglish: |
-  Autor: Bem te Vi (Filho de Mestrando Pretinho)
+  Author: Bemtevi (Filho de Mestrando Pretinho)
 ---

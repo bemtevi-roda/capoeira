@@ -90,4 +90,8 @@ english: |
 
   For a woman to be beautiful, Paraná
   She doesn’t need to wear makeup, Paraná
+notesHebrew: |
+  השיר הזה הוא שיר קפואירה פופולרי ומוכר, שלא משוייך לזרם ספציפי. גם במועדון אבדה נוהגים לשיר אותו.
+notesEnglish: |
+  This song is a popular and well-known Capoeira song, not associated with any specific style. It is also sung at the Abadá club.
 ---

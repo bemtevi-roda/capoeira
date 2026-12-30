@@ -78,7 +78,7 @@ english: |
   With the berimbau playing
   You have to get to know Angola
 notesHebrew: |
-  Autor: Pretinho
+  מילים ולחן: Mestrando Pretinho
 notesEnglish: |
-  Author: Pretinho
+  Author: Mestrando Pretinho
 ---
