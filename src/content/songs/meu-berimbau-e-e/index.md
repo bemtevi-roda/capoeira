@@ -30,8 +30,10 @@ lyrics: |
   Com os pés na Senzala
   O nego se ajoelha fazendo oração
 
-  Vem menino vem, ô vem descendo a ladeira
-  No cais dourado vai ter capoeira pra jogar
+  Vem menino vem,
+  ô vem descendo a ladeira
+  No cais dourado
+  vai ter capoeira pra jogar
   Dança morena faceira,
   vagueia na beira do mar
   Nego vem de zonzeira,
@@ -60,8 +62,10 @@ hebrew: |
   כשכפות רגליו ב"סנזאלה" (מגורי העבדים),
   האיש השחור כורע בתפילה
 
-  בוא, נער, בוא – רד במורד הגבעה
-  ברציף המוזהב, ישנה "קפוארה" שמחכה
+  בוא, נער,
+  בוא – רד במורד הגבעה
+  ברציף המוזהב,
+  ישנה "קפוארה" שמחכה
   רקדי, נערה כהת-עור ​​יפהפייה,
   שוטטי לאורך חוף הים
   האיש מגיע, מעט מבולבל,
@@ -90,8 +94,10 @@ english: |
   With his feet in the *senzala* (slave quarters),
   the Black man kneels in prayer
 
-  Come, boy, come—come on down the hillside
-  At the golden wharf, there’s *capoeira* to be played
+  Come, boy,
+  come on down the hillside
+  At the golden wharf,
+  there’s *capoeira* to be played
   Dance, lovely dark-skinned girl,
   wander along the seashore
   The man arrives, a bit dazed,

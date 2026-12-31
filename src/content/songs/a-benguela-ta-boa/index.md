@@ -9,9 +9,11 @@ imageAlt: ""
 imageAltEn: ""
 youtube: 8Ey6lScEEcU
 lyrics: |
-  > A benguela tá boa ⁠x2⁠
+  > A benguela tá boa
+  > benguela tá boa
   > Eu quero jogar
-  > A benguela tá boa ⁠x2
+  > A benguela tá boa
+  > benguela tá boa
   > Eu vou vadiar
 
   Se não conhece Benguela
@@ -35,8 +37,10 @@ lyrics: |
   Gunga, Médio e Viola
 hebrew: |
   בנגלה זה כל כך טוב,
+  ~
   אני רוצה לשחק.
   בנגלה זה כל כך טוב,
+  ~
   אני הולך להשתעשע במשחק.
 
   אם אינך מכיר את בנגלה,
@@ -60,8 +64,10 @@ hebrew: |
   תן ל*גונגה*, ל*מדיו* ול*ויולה* [סוגי ברימבאו] לדבר.
 english: |
   Benguela is so good
+  ~
   I want to play
   Benguela is so good
+  ~
   I’m going to play around
 
   If you don’t know Benguela

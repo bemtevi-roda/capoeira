@@ -9,10 +9,14 @@ imageWide: ./wide.jpg
 imageAlt: ""
 youtube: M-Zr1fIkryg
 lyrics: |
-  > Seus olhos parecem dois rios rolando pro mar
-  > Quando você chora, quando você chora
-  > E eu como bom capoeira não posso negar
-  > Que o meu berimbau também já me fez chorar
+  > Seus olhos parecem
+  > dois rios rolando pro mar
+  > Quando você chora
+  > Quando você chora
+  > E eu como bom capoeira
+  > não posso negar
+  > Que o meu berimbau também
+  > já me fez chorar
 
   Tem choro de alegria
   Choro de tristeza e dor
@@ -34,10 +38,14 @@ lyrics: |
   Como posso explicar
   Se quando nasce, ele chora
 hebrew: |
-  עינייך הן כשני נהרות הזורמים אל הים
-  כשאת בוכה, כשאת בוכה
-  ואני, כמתרגל קפואירה אמיתי, איני יכול להכחיש
-  שגם ה"ברימבאו" שלי גרם לי לבכות
+  עינייך הן כשני נהרות
+  הזורמים אל הים
+  כשאת/ה בוכה
+  כשאת/ה בוכה
+  ואני, כמתרגל קפואירה אמיתי,
+  איני יכול להכחיש
+  שגם ה"ברימבאו" שלי
+  גרם לי לבכות
 
   ישנן דמעות של שמחה
   דמעות של עצב וכאב
@@ -59,10 +67,14 @@ hebrew: |
   אך כיצד אוכל להסביר זאת
   הרי ברגע לידתו, הוא בוכה?
 english: |
-  Your eyes are like two rivers rolling toward the sea
-  When you cry, when you cry
-  And I, as a true *capoeira* practitioner, cannot deny
-  That my *berimbau* has also made me cry
+  Your eyes are like two rivers
+  rolling toward the sea
+  When you cry
+  when you cry
+  And I, as a true *capoeira* practitioner,
+  cannot deny
+  That my *berimbau* has also
+  made me cry
 
   There are tears of joy
   Tears of sadness and pain

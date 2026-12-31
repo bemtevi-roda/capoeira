@@ -14,13 +14,15 @@ lyrics: |
   > Eu sou cana de cana caiana
   > Eu sou cana de canavial
 
-  Eu sou madeira envergo E não me quebro
+  Eu sou madeira envergo
+  E não me quebro
   Já colocaram fogo para me queimar
   Eu sou do mato, sou da natureza
   Eu sou daqui, eu sou capoeira
 
   Eu sou seu Bimba, eu sou da Bahia
-  Eu sou seu Pastinha, eu sou do mundo a fora
+  Eu sou seu Pastinha,
+  eu sou do mundo a fora
   Mandingueiro, eu sou jogador
   De Regional, de Capoeira Angola
 
@@ -34,13 +36,15 @@ hebrew: |
   אני קנה סוכר מזן קאיאנה
   אני קנה סוכר משדה הקנים
 
-  אני עץ, מתכופף ולא נשבר
+  אני עץ גמיש,
+  מתכופף ולא נשבר
   כבר הציתו אש כדי לשרוף אותי
   אני מהיער הפראי, אני מהטבע
   אני מכאן, אני קפואירה
 
   אני של מסטרה בימבה, אני מבאהיה
-  אני של מסטרה פסטיניה, אני מכל קצוות העולם
+  אני של מסטרה פסטיניה,
+  אני מכל קצוות העולם
   מנדינגיירו, אני שחקן
   של ריג'ונל, של קפואירה אנגולה
 
@@ -54,14 +58,16 @@ english: |
   I am cane, cana caiana sugarcane
   I am cane from the cane field
 
-  I am wood, I bend and I don't break
+  I am flexible wood,
+  I bend and I don't break
   They've already set fire to burn me
   I am from the bush, I am from nature
   I am from here, I am capoeira
 
   I am Mestre Bimba's, I am from Bahia
-  I am Mestre Pastinha's, I am from the whole world
-  Mandingueiro (master of mandinga), I am a player
+  I am Mestre Pastinha's,
+  I am from the whole world
+  Mandingueiro (cunning player), I am a capoeira player
   Of Regional, of Capoeira Angola
 
   I am the cane that makes garapa (cane juice)

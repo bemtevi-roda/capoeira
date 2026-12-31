@@ -21,17 +21,20 @@ lyrics: |
 
   Eu posso ser um sonhador
   Ter muita imaginação
-  Mas com a força da capoeira, tocando meu berimbau
+  Mas com a força da capoeira,
+  tocando meu berimbau
   Tenho os meus sonhos nas mãos
 
   Mas o tempo vai passando
   Continue na sua peleja
-  Um dia se Deus quiser, vem pro Rio de Janeiro
+  Um dia se Deus quiser,
+  vem pro Rio de Janeiro
   Buscar sua corda vermelha
 
   Mas o tempo foi passando
   Continuei na minha peleja
-  Vim pro Rio de Janeiro, treinei, me dediquei
+  Vim pro Rio de Janeiro,
+  treinei, me dediquei
   Peguei a minha corda vermelha
 hebrew: |
   סופר את הכוכבים
@@ -48,18 +51,21 @@ hebrew: |
 
   אולי אני חולם
   בעל דמיון עשיר
-  אך בעזרת כוחה של ה*קפוארה*, כשאני מנגן ב*ברימבאו* שלי
+  אך בעזרת כוחה של ה*קפוארה*,
+  כשאני מנגן ב*ברימבאו* שלי
   אני מחזיק את חלומותיי בידיי
 
   אך הזמן ממשיך ללכת
   המשך במאבקך
-  יום אחד, בעזרת השם, בוא לריו דה ז'ניירו
-  כדי לזכות בחבל האדום שלך
+  יום אחד, בעזרת השם,
+  בוא לריו דה ז'ניירו
+  כדי לזכות בחגורה האדומה שלך
 
   וכך, הזמן חלף
   המשכתי במאבקי
-  הגעתי לריו דה ז'ניירו, התאמנתי, הקדשתי את עצמי
-  וזכיתי בחבל האדום שלי
+  הגעתי לריו דה ז'ניירו,
+  התאמנתי, הקדשתי את עצמי
+  וזכיתי בגורה האדומה שלי
 english: |
   Counting the stars
   in the sky, in the sky, in the sky
@@ -75,16 +81,19 @@ english: |
 
   I may be a dreamer
   With a vivid imagination
-  But with the strength of *capoeira*, playing my *berimbau*
+  But with the strength of *capoeira*,
+  playing my *berimbau*
   I hold my dreams in my hands
 
   But time keeps moving on
   Keep up your struggle
-  And one day, God willing, come to Rio de Janeiro
+  And one day, God willing,
+  come to Rio de Janeiro
   To earn your red cord
 
   But time kept moving on
   I continued with my struggle
-  I came to Rio de Janeiro, I trained, I dedicated myself
+  I came to Rio de Janeiro,
+  I trained, I dedicated myself
   And I earned my red cord
 ---

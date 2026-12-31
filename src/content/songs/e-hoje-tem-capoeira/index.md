@@ -23,7 +23,8 @@ lyrics: |
   > E vamos jogar
 
   O meu mestre foi Bimba
-  Negro mandingueiro com quem esta arte
+  Negro mandingueiro
+  com quem esta arte
   Aprendi a jogar
 
   Já joguei na ribeira
@@ -47,7 +48,8 @@ hebrew: |
   ובוא נשחק
 
   המורה שלי היה בימבה
-  *מנדינגיירו* (שחקן ערמומי) שממנו למדתי
+  *מנדינגיירו* (שחקן ערמומי)
+  שממנו למדתי
   את אמנות המשחק הזה
 
   שיחקתי ב*ריביירה*
@@ -71,7 +73,8 @@ english: |
   And let’s play
 
   My master was Bimba,
-  A *mandingueiro*—a man of deep, cunning spirit—from whom
+  A *mandingueiro* (a cunning player),
+  from whom
   I learned to play this art
 
   I’ve played in the *Ribeira*,

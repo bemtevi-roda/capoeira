@@ -9,7 +9,9 @@ imageTall: ./tall.jpg
 youtube: hUjd4rBXxcE
 lyrics: |
   > Canarinho da alemanhá
-  > Quem matou meu curio x2
+  > Quem matou meu curio
+  > Canarinho da alemanhá
+  > Quem matou meu curio
 
   Canarinho da alemanhá 
   Quem matou meu curio
@@ -33,6 +35,8 @@ lyrics: |
 hebrew: |
   כנרית גרמנית
   מי הרג את ציפור הקוריאו שלי?
+  ~
+  ~
 
   כנרית גרמנית
   מי הרג את הקוריאו שלי?
@@ -56,6 +60,8 @@ hebrew: |
 english: |
   German canary
   Who killed my *curió* bird?
+  ~
+  ~
 
   German canary
   Who killed my *curió*?

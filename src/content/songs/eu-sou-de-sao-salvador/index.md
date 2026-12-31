@@ -1,7 +1,7 @@
 ---
 creation-time: "2026-11-12T16:54:45+02:00"
 titles: ["Eu sou de São Salvador", "Eu quero ver Capoeira"]
-tags: [benguela]
+tags: [Sao-Bento]
 image: ./cover.jpg
 imageWide: ./wide.jpg
 imageTall: ./tall.jpg
@@ -42,4 +42,8 @@ english: |
   > I'm from São Salvador
   > I was a disciple of Bimba
   > He's the one who taught me
+notesHebrew: |
+  מילים ולחן: Leléu
+notesEnglish: |
+  Author: Leléu
 ---
